@@ -118,7 +118,7 @@
 
         <p></p>
 
-        <!-- <p>Et si ce n'est pas le cas, vous trouverez <url href="http://carolinevernier.website/memos/pivot_gauss.pdf">ici</url> une fiche résumé pour ce chapitre.</p> -->
+       <p>Et si ce n'est pas le cas, vous trouverez <url href="http://carolinevernier.website/memos/systemes_lineaires.pdf">ici</url> une fiche résumé pour ce chapitre.</p> 
   
 
       <p></p>
@@ -1057,7 +1057,7 @@
 
 
 </section>
-<!-- 
+<!--  
 <section>
   <title>Erreurs fréquentes</title>
 
@@ -1079,18 +1079,60 @@
                     </statement>
 
                     <areas>
-                        <p><term>Réponse:</term>  On résoud le système avec la méthode du pivot de Gauss. <area>On commence donc par éliminer les <m>x</m></area> sur les lignes <m>L_2</m> et <m>L_3</m> en faisant <area><m>L_2 \leftarrow L_2-L_3</m>,<m>L_3\leftarrow L_3-L_2</m></area>, ce qui donne</p>
+                        <p><term>Réponse:</term>  On écrit la matrice augmentée:</p>
                         <me>
-                           (\mathcal S)\ \iff\begin{cases}\begin{array}{rcrcrcrcr} \amp   y\amp +\amp z\amp =\amp 0\cr - \amp y \amp +\amp z\amp =\amp 0\cr  \amp y\amp -\amp z\amp =\amp 0\cr \end{array}    \end{cases}
+                        \left(\begin{array}{ccc|c} 0 \amp 1\amp  1\amp 0\cr
+                        1 \amp 0\amp 1 \amp 0\cr 
+                        1\amp 1 \amp 0 \amp  0\cr \end{array}
+                        \right) 
                         </me>
-                        <p><area correct="no">On élimine ensuite les <m>y</m> sur <m>L_2</m> et <m>L_3</m></area> en faisant <area correct="no"><m>L_2\leftarrow L_2 + L_1</m></area>, <area correct="no"><m>L_3\leftarrow L_3 - L_1</m></area> :</p>
+
+                        <p>On résoud le système avec la méthode du pivot de Gauss. <area>On commence donc par éliminer les coefficients non nuls de la première colonne </area> sur les lignes <m>L_2</m> et <m>L_3</m> en faisant <area><m>L_2 \leftarrow L_2-L_3</m>, <m>L_3\leftarrow L_3-L_2</m></area>, ce qui donne</p>
+                         <me>
+                        \left(\begin{array}{ccc|c} 
+                        0 \amp 1\amp  1\amp 0\cr
+                        0 \amp -1\amp 1 \amp 0\cr 
+                        0\amp 1 \amp -1 \amp  0\cr \end{array}
+                        \right) 
+                        </me>
+                        <p><area correct="no">On élimine ensuite les coefficients de la deuxième colonne, en utilisant le 1 en haut à gauche comme pivot</area> en faisant <area correct="no"><m>L_2\leftarrow L_2 + L_1</m></area> et  <area correct="no"><m>L_3\leftarrow L_3 - L_1</m></area> :</p>
                         <me>
-                           \begin{cases}\begin{array}{rcrcrcrcr} \amp   y\amp +\amp z\amp =\amp 0\cr  \amp  \amp  \amp 2z\amp =\amp 0\cr  \amp \amp -\amp 2z\amp =\amp 0\cr \end{array}    \end{cases}
+                        \left(\begin{array}{ccc|c} 
+                        0 \amp 1\amp  1\amp 0\cr
+                        0 \amp 0\amp 2 \amp 0\cr 
+                        0\amp 0 \amp -2 \amp  0\cr \end{array}
+                        \right) 
                         </me>
-                        <p>On termine l'échelonnage en faisant <area correct="no"><m>L_3\leftarrow L_3 + L_2</m></area>:</p>
-                          <me>
-                           \begin{cases}\begin{array}{rcrcrcrcr} \amp   y\amp +\amp z\amp =\amp 0\cr   \amp  \amp  \amp 2z\amp =\amp 0\cr  \amp \amp \amp 0\amp =\amp 0\cr \end{array}    \end{cases} \iff \begin{cases} y\amp =0 \\ z\amp=0\end{cases}
+                         <p><area correct ="no">On divise <m>L_2</m> par 2 pour avoir un deuxième pivot</area>:</p>
+                         <me>
+                        \left(\begin{array}{ccc|c} 
+                        0 \amp 1\amp  1\amp 0\cr
+                        0 \amp 0\amp 1 \amp 0\cr 
+                        0\amp 0 \amp -2 \amp  0\cr \end{array}
+                        \right) 
                         </me>
+                        <p>On termine l'échelonnage en faisant <area correct="no"><m>L_3\leftarrow L_3 + 2 L_2</m></area>:</p>
+                         <me>
+                        \left(\begin{array}{ccc|c} 
+                        0 \amp 1\amp  1\amp 0\cr
+                        0 \amp 0\amp 1 \amp 0\cr 
+                        0\amp 0 \amp 0 \amp  0\cr \end{array}
+                        \right) 
+                        </me>
+                      <p>On fait le bien-échelonnage via <m>L_1 \leftarrow L_1 - L_2</m>:</p>
+                      <me>
+                        \left(\begin{array}{ccc|c} 
+                        0 \amp 1\amp  0\amp 0\cr
+                        0 \amp 0\amp 1 \amp 0\cr 
+                        0\amp 0 \amp 0 \amp  0\cr \end{array}
+                        \right) 
+                        </me>
+                        <p>On retraduit en système</p>
+                        <area correct="no"><me>
+                          \begin{cases}
+                          y&=0 \\ z&=0
+                          \end{cases}
+                          </me></area>
                         <p>On obtient que le système admet une <area correct="no">unique</area> solution <area><m>(0,0)</m></area>.</p>
                     </areas>
                     <feedback>
@@ -1370,7 +1412,7 @@
     </p>
   </assemblage>
 
-</section> -->
+</section>-->
 
       <section>
         <title>Visualisation - Interprétation géométrique des systèmes à  2 équations, 2 inconnues</title>
