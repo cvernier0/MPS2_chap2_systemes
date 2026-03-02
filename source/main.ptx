@@ -1,0 +1,1487 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<pretext>
+    <docinfo>
+
+    <rename element="theorem">Théorème</rename>
+    <rename element="definition">Définition</rename>
+    <rename element="example">Exemple</rename>
+    <rename element="corollary">Corollaire</rename>
+    <rename element="remark">Remarque</rename>
+    <rename element="hint">Indice</rename>
+    <rename element="objectives">Objectifs</rename>
+    <rename element="outcomes">Vocabulaire</rename>
+    <rename element="inlineexercise">Petit Exercice</rename>
+    <rename element="exercise">Exercice</rename>
+    <rename element="project">Exercice</rename>
+    <rename element="exercises">Exercice</rename>
+    <rename element="solution">Spoiler</rename>
+    <rename element="proof">Preuve</rename>
+    <rename element="appendix">Annexe</rename>
+
+
+<!--  <latex-preamble>
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{fontawesome}
+\usepackage{cancel}
+\usepackage{amsmath}
+</latex-preamble> -->
+
+<macros>
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\L}{\mathcal L}
+\newcommand{\B}{\mathscr B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lbb}{\,]\,}
+\newcommand{\rbb}{\,[\,}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Image}{Im}
+\DeclareMathOperator{\Card}{Card}
+\DeclareMathOperator{\Vect}{Vect}
+</macros>
+
+
+
+  </docinfo>
+
+
+
+  <article xml:id="al1-recap-syst-lin">
+    
+
+        <title>Systèmes linéaires</title>
+
+    <p></p>
+
+<introduction>
+
+<p></p>
+
+<image source="img/syst.gif"/>
+<p><fn>Source: <url href="https://mathanimations.net/?page_id=32"/></fn></p>
+<p></p>
+
+
+
+        <objectives  xml:id="objectives-system">
+          <title>Vous savez maintenant:</title>
+          <ol marker="1">
+              <li><p>Reconnaître un système linéaire quand vous en croisez un.</p></li>
+              <li><p>Résoudre un système linéaire par la méthode du pivot de Gauss:</p>
+                      <ul>
+                 <li><p><term>Etape 1:</term> Écrire la matrice augmentée du système</p></li>
+                  <li><p><term>Étape 2:</term> Mettre la matrice augmentée sous forme échelonnée réduite avec les  opérations élémentaires sur les lignes:</p>
+                            <me>\boxed{L_i \leftrightarrow L_j},\boxed{L_i \leftarrow \alpha L_i, \alpha \neq 0}, \boxed{L_i \leftarrow L_i+ \lambda L_j, \lambda \in \R}</me>
+                            </li>
+                            <li><p><term>Etape 3:</term> Retraduire la matrice échelonnée en système linéaire et le résoudre: </p>                         
+                                 <ul>
+                                   <li>identifier les lignes contradictoires du type <m>0=1</m> (s'il y en a)</li>
+                                  <li>identifier les inconnues principales et les inconnues libres (s'il y en a)</li>
+                                  <li>en déduire s'il y a une, aucune, ou une infinité de solutions et les décrire</li>
+                              </ul> -->
+                             </li></ul></li>
+              <li><p>Déterminer l'ensemble des solutions d'un système dont les coefficients dépendent d'un paramètre <m>m</m>, en fonction de la valeur de <m>m</m>.</p></li>
+            </ol>
+        </objectives>
+
+        <p></p>
+
+
+
+        <p></p>
+
+<p>Et les mots suivants devraient vous être familiers:</p>
+
+<p></p>
+
+        <outcomes>
+          <title>Vocabulaire</title>
+           <ul>
+            <li>Equation/système linéaire</li>
+            <li>Inconnues, coefficients, second membre</li>
+            <li>Matrice des coefficients, matrice augmentée</li>
+            <li>Solution et ensemble des solutions d'un système d'équations</li>
+            <li>Rang d'un système</li>
+            <li>Inconnues libres/inconnues principales</li>
+            <li>Système homogène</li>
+          </ul>
+        </outcomes>
+
+        <p></p>
+
+        <!-- <p>Et si ce n'est pas le cas, vous trouverez <url href="http://carolinevernier.website/memos/pivot_gauss.pdf">ici</url> une fiche résumé pour ce chapitre.</p> -->
+  
+
+      <p></p>
+
+     
+
+
+
+</introduction>
+
+<section>
+  <title>Testez vos réflexes</title>
+
+  <exercises>
+    <title>Vrai ou faux ?</title>
+
+     <exercise exercise-interactive="truefalse">
+    <statement correct="yes"><p>Cette équation est linéaire :</p>
+    <me>8x+\sqrt{2}y-55z=1</me>
+  </statement>
+  <feedback><p>C'est bien une équation linéaire <m>a_1 x  + a_2 y + a_3 z = b</m> avec <m>a_1 = 8,a_2=\sqrt 2, a_3=-55</m> et <m>b=1</m>.</p></feedback>
+</exercise>
+
+ <exercise exercise-interactive="truefalse">
+    <statement correct="no"><p>Cette équation est linéaire :</p>
+    <me>\sqrt{x}-3y=2</me>
+  </statement>
+  <feedback><p>Ce n'est pas une équation linéaire (à cause de <m>\sqrt{x}</m>)</p></feedback>
+</exercise>
+
+ <exercise exercise-interactive="truefalse">
+    <statement correct="yes"><p>Ce système est linéaire :</p>
+    <me> \begin{cases}
+      \begin{array}{rcrcrcr}
+        3x\amp -\amp 4y\amp =\amp  \frac17\cr
+        \sqrt{5}x\amp +\amp e^{13} y \amp =\amp  \frac{\pi}6\cr
+        \sin(1)x\amp -\amp 2y \amp =\amp  54\cr
+        \end{array}
+      \end{cases}</me>
+  </statement>
+  <feedback>
+    <p>
+      C'est bien un système linéaire ! La matrice des coefficients est 
+      <m>\begin{pmatrix} 3 \amp - 4 \\ \sqrt{5}\amp e^{13} \\ \sin(1)\amp -2 \end{pmatrix}</m>
+      et le second membre est <m>\begin{pmatrix}\frac17 \\ \frac{\pi}6 \\ 54 \end{pmatrix}</m>.
+    </p>
+  </feedback>
+</exercise>
+
+ <exercise exercise-interactive="truefalse">
+    <statement correct="no"><p>Ce système est linéaire :</p>
+    <me>\begin{cases}xy+2z=3\\x-z=1\end{cases}</me>
+  </statement>
+  <feedback> <p>  Ce n'est pas un système linéaire (à cause de <m>xy</m>)   </p> </feedback>
+</exercise>
+
+
+   <exercise exercise-interactive="truefalse">
+    <statement correct="no"><p>Si un système a plus d'équations que d'inconnues, il n'a aucune solution. </p></statement>
+    <feedback>
+     <p>Il peut arriver qu'un système qui a plus d'inconnues que d'équations n'aie pas de solution, par exemple</p>
+     <me>     \begin{cases}  x-y=1\\x-2y=2\\x+y=1 \end{cases}</me>
+     <p>n'admet effectivement aucune solution (vérifiez-le !).</p>
+
+     <p>Mais ce n'est pas toujours le cas: un système qui a plus d'équations que d'inconnues peut quand même avoir des solutions. Par exemple,</p>
+     <ul>
+      <li><p>les systèmes</p>
+      <me>\begin{cases}   x+y\amp =1\\  2x-2y\amp =0\\  x+y\amp =1\end{cases}\quad
+        \begin{cases}  x+y\amp =1\\  2x-2y\amp =0\\  2x+2y\amp =2\end{cases}\quad
+        \begin{cases}  x+y\amp =1\\  2x-2y\amp =0\\  3x-y\amp =1\end{cases}
+      </me>
+      <p>ont 3 équations, 2 inconnues, et admettent tous  une solution : <m>(\frac12,\frac12)</m>.</p>
+   </li>
+   <li><p> les systèmes du type</p>
+   <me>\begin{cases} x+y\amp =1\\ 2x+2y\amp =2\\  \amp \vdots\\  213x+213y\amp =213\end{cases}</me>
+   <p>ont 2 inconnues, autant d'équations que vous voulez, et non seulement ils admettent une solution, par exemple <m>(\frac12,\frac12)</m>, mais en fait ils en ont une infinité : pour n'importe quel réel <m>a</m>, <m>(a,1-a)</m>  est solution.</p></li>
+   <li><p>les systèmes homogènes, comme par exemple</p>
+   <me>\begin{cases}  3x-2y=0\\45\pi x + \sin(3)y = 0\\\frac{143}{11}x-\frac{\sqrt 7}{2} y= 0\end{cases}</me>
+   <p>ont toujours au moins la solution <m>x=y=0</m>.</p>
+ </li>
+</ul>
+      </feedback>
+    </exercise>
+
+    <exercise exercise-interactive="truefalse">
+    <statement correct="no"><p>Si un système a une unique solution, alors forcément il a autant d'inconnues que d'équations. </p></statement>
+    <feedback>
+    <p>Pas nécessairement, par exemple</p>
+    <me>\begin{cases}  x-y\amp =1\\x+y\amp =3\\x-2y\amp =0\end{cases}</me>
+    <p>a 3 équations, 2 inconnues, mais a une unique solution <m>(2,1)</m>.</p>
+
+    <p></p>
+
+    <p>Et comme à la question précédente, on peut avoir autant d'équations qu'on veut, et toujours une seule solution: </p>
+
+    <me>\begin{cases}  x-y\amp =1\\x+y\amp =3\\x-2y\amp =0\\2x-4y\amp =0\\\amp \vdots\\1000x-2000y\amp =0\end{cases}</me>
+
+    <p>a une unique solution <m>(2,1)</m>.</p>
+      </feedback>
+    </exercise>
+
+    <exercise exercise-interactive="truefalse">
+    <statement correct="yes"><p>Si un système <em>bien échelonné</em>, sans ligne nulle <m>0=0</m>, a une unique solution, alors forcément il a autant d'inconnues que d'équations.</p></statement>
+    <feedback>
+      <p>C'est vrai: dans ce cas, il n'y a pas de ligne contradictoire, (sinon, il n'y aurait pas de solution) et il n'y a pas d'inconnue libre (sinon, il y aurait une infinité de solutions)</p>
+      <p>La seule possibilité, c'est que chaque inconnue corresponde à un pivot, et qu'il n'y ait pas de ligne sans inconnue (<m>0=0</m> ou <m>0=1</m>).</p>
+      <p>Et du coup, il y a autant d'inconnues que de lignes, c'est à dire, autant d'inconnues que d'équations.</p>     
+    </feedback>
+  </exercise>
+
+
+    <exercise exercise-interactive="truefalse">
+    <statement correct="no"><p>Si un système a une infinité de solutions, alors forcément il a plus d'inconnues que d'équations.</p></statement>
+    <feedback>
+      <p>Pas nécessairement, par exemple</p>
+      <me>\begin{cases}  x-y\amp =0\\2x-2y\amp =0\\3x-3y\amp =0\end{cases}</me>
+      <p>a plus d'équations que d'inconnues, mais il a tout de même une infinité de solutions: tous les couples du type <m>(0,0),(1,1),(-3,-3),(-\sqrt{2},-\sqrt{2})</m>, bref tous les couples <m>(a,a)</m>, pour n'importe quel réel <m>a</m>, sont des solutions de ce système.</p>
+      </feedback>
+  </exercise>
+
+
+    <exercise exercise-interactive="truefalse">
+    <statement correct="yes"><p>Si un système <em>bien échelonné</em>, sans ligne nulle <m>0=0</m> et sans ligne contradictoire (type <m>0=23</m>), a plus d'inconnues que d'équations, alors il a une infinité de solutions.</p></statement>
+    <feedback>
+      <p>C'est vrai: dans ce cas, il y a un pivot sur chaque ligne de la matrice augmentée, et il y a plus de colonnes que de lignes, donc il y a des inconnues qui ne correspondent pas à un pivot.</p>
+      <p>Ce sont des inconnues libres: elles peuvent prendre n'importe quelle valeur, et on a donc une infinité de solutions possibles.</p> 
+    </feedback>
+  </exercise>
+
+
+    <exercise exercise-interactive="truefalse">
+    <statement correct="yes"><p>Un système linéaire peut avoir plusieurs solutions distinctes.</p></statement>
+    <feedback>
+      <p>Oui, et il peut même en avoir un paquet !</p>
+      <p>Par exemple, le système</p>
+      <me>
+        \begin{cases}x+y+z=2\\x-y+3z=0\end{cases}
+      </me>
+      <p>admet <m>(1,1,0)</m> comme solution, mais aussi <m>(-1,2,1)</m> ou <m>(1-2\pi, \pi+1, \pi)</m> (Trouvez-en d'autres !)</p>
+      <p>Par contre, dans ce cas, il y a une <em>infinité</em> de solutions: il ne peut pas y en avoir seulement deux, ou seulement dix-sept.</p>
+      </feedback>
+  </exercise>
+
+
+    <exercise exercise-interactive="truefalse">
+    <statement correct="no"><p>Un système linéaire peut avoir exactement 3 solutions différentes.</p></statement>
+    <feedback>
+      <p>Un système peut avoir</p>
+      <ul>
+        <li>aucune solution</li>
+        <li>une seule et unique solution</li>
+        <li>une infinité de solutions</li>
+      </ul>
+      <p>mais il ne peut pas en avoir exactement 3: s'il en a plus d'une, il y en a forcément une infinité.</p>
+          </feedback>
+  </exercise>
+
+  <exercise exercise-interactive="truefalse">
+    <statement correct="yes">
+      <p>Les systèmes suivants sont équivalents:</p>
+      <md>
+        <mrow>
+        \amp(\mathcal S) 
+          \begin{cases}  
+           \begin{array}{rcrcrcrcr}
+                  a_1x_1\amp + \amp \ldots  \amp + \amp a_nx_n \amp = \amp \alpha\cr
+                  b_1x_1\amp + \amp \ldots  \amp + \amp b_nx_n \amp = \amp \beta\cr
+      \end{array}
+          \end{cases}</mrow>
+          <mrow></mrow>
+          <mrow>
+            \Leftrightarrow \amp (\mathcal S')
+            \begin{cases}
+           \begin{array}{rcrcrcrcr}
+                  a_1x_1\amp + \amp \ldots  \amp + \amp a_nx_n \amp = \amp \alpha\cr
+                  b_1x_1\amp + \amp \ldots  \amp + \amp b_nx_n \amp = \amp \beta\cr
+                  (a_1+3b_1)x_1\amp + \amp \ldots  \amp + \amp (a_n+3b_n)x_n \amp = \amp \alpha+3\beta\cr
+      \end{array}
+            \end{cases}</mrow>
+          </md></statement>
+        <feedback>
+          <p>C'est vrai (même si ce n'est pas une opération élémentaire !):</p>
+
+          <p>Si <m> s=(s_1,...,s_n)</m> est une solution de <m>\mathcal S)</m>, alors</p>
+          <me>a_1s_1+\ldots + a_ns_n =\alpha\text{ et } b_1s_1+\ldots + b_ns_n =\beta</me>
+          <p>donc forcément on a aussi</p>
+          <me>
+            (a_1+3b_1)s_1+\ldots + (a_n+3b_n)s_n =\alpha+3\beta
+          </me>
+          <p>donc <m>s</m> est aussi une solution de <m>\mathcal S'</m>.</p>
+
+          <p>Réciproquement, si <m>s</m> est une solution de <m>\mathcal S'</m>, alors <m>s</m> vérifie les deux premières équations de (<m>\mathcal S'</m>), donc c'est aussi une solution de <m>(\mathcal S)</m>.</p>
+          <p></p>
+          <p>Cela dit, généralement, ça ne nous intéresse pas d'ajouter des équations inutiles !</p>
+          </feedback>
+      </exercise>
+</exercises>
+ </section>
+
+
+<section>
+  <title>Entraînez-vous !</title>
+
+  <p></p>
+
+  <image source ="panda_training.gif" width="60%"/>
+
+<p><term>Consigne pour les exercices "Donner la solution":</term></p>
+      <ul>
+      <li><p> Si vous trouvez qu'il y a une seule solution, par exemple  <m>\begin{pmatrix}0\\3\\3\end{pmatrix}</m>, 
+        tapez <m>\boxed{0\ 3\ 3}</m>.</p></li>
+      <li> <p>Si vous trouvez que l'ensemble des solutions est infini, du type</p>
+      <me>\mathcal S = \left\{\begin{pmatrix}2+4x_4\\5-x_4\\5-x_4\\ x_4\end{pmatrix}, x_4\in \R\right\}</me>
+      <p>et qu'on vous demande la solution telle que <m>x_1=2</m>, tapez <m>\boxed{2\ 5\ 5\ 0}</m>.</p>
+    </li>
+  </ul>
+
+
+      <p></p>
+
+
+  <exercises>
+    <title>Système 1</title>
+    <introduction>
+      <p>On considère le système:</p>
+          <me>(\mathcal S_1) \begin{cases}
+                \begin{array}{rcrcrcrcr}
+                  \amp  \amp 2y \amp + \amp 3z \amp = \amp 8\cr
+                 2x \amp + \amp 3y \amp + \amp z \amp = \amp 5\cr
+                 x \amp - \amp y \amp - \amp 2z \amp = \amp -5\cr
+      \end{array}
+    \end{cases}
+  </me>
+      
+    </introduction>
+         <exercise exercise-interactive="multiplechoice">
+        <statement>
+          <p>Sélectionner la ou les affirmation(s) correctes.</p></statement>
+        <choices multiple-correct="yes">
+      <choice correct="no"><statement><p><m>(\mathcal S_1)</m> est homogène</p></statement>
+      <feedback><p>Le second membre n'est pas <m>\begin{pmatrix}0\\0\\0\end{pmatrix}</m>, donc <m>(\mathcal S_1)</m>n'est pas homogène.</p></feedback></choice>
+
+
+       <choice correct="no"><statement><p><m>(\mathcal S_1)</m> n'a aucune solution</p></statement>
+      <feedback>
+        <p>Pour savoir combien on a de solutions, on échelonne le système avec le pivot de Gauss.</p>
+        <p>On écrit la matrice augmentée du système:</p>
+        <me>
+          \left(\begin{array}{ccc|c} 0 \amp 2 \amp 3 \amp  8\cr 
+                 2 \amp 3 \amp 1 \amp 5\cr
+                 1 \amp -1  \amp -  2 \amp -5\cr\end{array}\right)
+        </me>
+        <p>Pour mettre un coefficient non nul sur la première ligne, on commence  par  <m>L_1 \leftrightarrow L_3</m>.</p>
+        <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          2 \amp 3 \amp 1 \amp 5\cr
+          0 \amp 2 \amp 3 \amp  8\cr 
+          \end{array}\right)
+  </me>
+  <p>De là, on élimine le <m>2</m> sur la deuxième ligne en faisant <m>L_2\leftarrow L_2-2 L_1</m>:</p>
+      <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 5 \amp 5 \amp 15\cr
+          0 \amp 2 \amp 3 \amp  8\cr 
+          \end{array}\right)
+  </me>
+  <p>On va mettre un pivot sur <m>L_2</m> en la divisant par <m>5</m>:</p>
+
+       <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 1 \amp 1 \amp 3\cr
+          0 \amp 2 \amp 3 \amp  8\cr 
+          \end{array}\right)
+  </me>
+  <p>Puis on se débarasse du <m>2</m> sur la troisième ligne en faisant <m>L_3 \leftarrow L_3 - 2 L-2</m>:</p>
+  <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 1 \amp 1 \amp 3\cr
+          0 \amp 0 \amp 1 \amp  2\cr 
+          \end{array}\right)
+  </me>
+  <p>Le système est échelonné : il y a trois pivots, un pour chacune des trois inconnues, et pas de ligne contradictoire. Donc, il y a des solutions, et il n'y a pas d'inconnues libres.</p>
+  <p><m>\leadsto</m> Il y a donc une unique solution.</p>
+
+<p></p>
+
+<p><em>Remarque:</em> On n'a pas besoin de résoudre entièrement le système pour savoir combien il a de solutions: il suffit de l'échelonner.</p>
+<p>Si on voulait connaître la solution, on continuerait le bien-échelonnage jusqu'à obtenir la matrice augmentée échelonnée réduite.</p>
+      </feedback></choice>
+
+
+       <choice correct="yes"><statement><p><m>(\mathcal S_1)</m> a une unique solution</p></statement>
+      <feedback><p> C'est ça ! </p>
+      </feedback></choice>
+
+
+       
+       <choice correct="no"><statement><p><m>(\mathcal S_1)</m> a  une infinité de solutions</p></statement>
+       <feedback>
+        <p>Pour savoir combien on a de solutions, on échelonne le système avec le pivot de Gauss.</p>
+        <p>On écrit la matrice augmentée du système:</p>
+        <me>
+          \left(\begin{array}{ccc|c} 0 \amp 2 \amp 3 \amp  8\cr 
+                 2 \amp 3 \amp 1 \amp 5\cr
+                 1 \amp -1  \amp -  2 \amp -5\cr\end{array}\right)
+        </me>
+        <p>Pour mettre un coefficient non nul sur la première ligne, on commence  par  <m>L_1 \leftrightarrow L_3</m>.</p>
+        <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          2 \amp 3 \amp 1 \amp 5\cr
+          0 \amp 2 \amp 3 \amp  8\cr 
+          \end{array}\right)
+  </me>
+  <p>De là, on élimine le <m>2</m> sur la deuxième ligne en faisant <m>L_2\leftarrow L_2-2 L_1</m>:</p>
+      <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 5 \amp 5 \amp 15\cr
+          0 \amp 2 \amp 3 \amp  8\cr 
+          \end{array}\right)
+  </me>
+  <p>On va mettre un pivot sur <m>L_2</m> en la divisant par <m>5</m>:</p>
+
+       <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 1 \amp 1 \amp 3\cr
+          0 \amp 2 \amp 3 \amp  8\cr 
+          \end{array}\right)
+  </me>
+  <p>Puis on se débarasse du <m>2</m> sur la troisième ligne en faisant <m>L_3 \leftarrow L_3 - 2 L-2</m>:</p>
+  <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 1 \amp 1 \amp 3\cr
+          0 \amp 0 \amp 1 \amp  2\cr 
+          \end{array}\right)
+  </me>
+  <p>Le système est échelonné : il y a trois pivots, un pour chacune des trois inconnues, et pas de ligne contradictoire. Donc, il y a des solutions, et il n'y a pas d'inconnues libres.</p>
+  <p><m>\leadsto</m> Il y a donc une unique solution.</p>
+
+<p></p>
+
+<p><em>Remarque:</em> On n'a pas besoin de résoudre entièrement le système pour savoir combien il a de solutions: il suffit de l'échelonner.</p>
+<p>Si on voulait connaître la solution, on continuerait le bien-échelonnage jusqu'à obtenir la matrice augmentée échelonnée réduite.</p>
+      </feedback> </choice> </choices>
+  </exercise>
+
+   <exercise  exercise-interactive="fillin-basic" >
+        <statement>
+        <p>Si <m>(\mathcal S_1)</m> a une unique solution, donner la solution.</p>
+        <p>Si <m>(\mathcal S_1)</m> a une infinité de solutions, donner la solution <m>(x,y,z)</m> telle que <m>x=0</m>.</p>
+        <p>Si <m>(\mathcal S_1)</m> n'a aucune solution, taper <m>\boxed{\text{impossible}}</m>.</p>
+
+        <p>
+         Réponse: <var />
+        </p>
+      </statement><setup>
+        <var>
+        <condition string="0 1 2">
+        <feedback>
+          <p>
+            C'est ça !
+          </p>
+        </feedback>
+        </condition>
+        <condition string="dfjgq">
+        <feedback>
+           <p>On détermine l'ensemble des solutions avec le pivot de Gauss.</p>
+           <p> A la question précédente, on a obtenu la matrice augmentée échelonnée</p>
+             <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp -  2 \amp -5\cr
+          0 \amp 1 \amp 1 \amp 3\cr
+          0 \amp 0 \amp 1 \amp  2\cr 
+          \end{array}\right)
+  </me>
+       <p>Il ne reste plus qu'à mettre la matrice sous forme échelonnée <em>réduite</em> en se débarassant des coefficients  au dessus de chaque pivot.</p>
+       <p>Pour cela, on commence par le dernier pivot, et on fait <m>L_1 \leftarrow L_1 + 2 L_3, L_2 \leftarrow L_2 - L_3</m>:</p> 
+    <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp -1  \amp 0 \amp -1\cr
+          0 \amp 1 \amp 0 \amp 1\cr
+          0 \amp 0 \amp 1 \amp  2\cr 
+          \end{array}\right)
+  </me>
+  <p>On termine en supprimant le <m>-1</m> au-dessus du deuxième pivot : <m>L_1 \leftarrow L_1 + L_2</m> donne:</p>
+    <me>
+          \left(\begin{array}{ccc|c} 
+          1 \amp 0  \amp 0 \amp 0\cr
+          0 \amp 1 \amp 0 \amp 1\cr
+          0 \amp 0 \amp 1 \amp  2\cr 
+          \end{array}\right)
+  </me>
+  <p>On retraduit en système: </p>
+  <me>(\mathcal S_1) \iff \begin{cases} x=0\\y=1\\z=2\end{cases}</me>
+  <p><m>\leadsto</m> La seule solution de <m>(\mathcal S_1)</m> est <m>(0,1,2)</m>.</p>
+        </feedback>
+        </condition>
+        </var>
+      </setup></exercise>
+
+  </exercises>
+
+
+  <exercises>
+    <title>Système 2</title>
+    <introduction>
+      <p>On considère le système:</p>
+           <me>
+       (\mathcal S_2)\quad \begin{cases}
+  \begin{array}{rcrcrcrcr}
+    u\amp -\amp x \amp -\amp y\amp +\amp 2z\amp =\amp 1\cr
+    2u\amp -\amp 2x\amp -\amp y\amp +\amp 3z\amp =\amp 3\cr
+    -u\amp +\amp x\amp -\amp y\amp\amp \amp =\amp -3\cr
+  \end{array}
+  \end{cases}
+</me>
+      
+    </introduction>
+         <exercise exercise-interactive="multiplechoice" >
+        <statement>
+          <p>Sélectionner la ou les affirmation(s) correctes.</p></statement>
+        <choices multiple-correct="yes">
+      <choice correct="no"><statement><p><m>(\mathcal S_2)</m> est de rang 3</p></statement>
+      <feedback>
+      <p>Pour déterminer le rang et le nombre de solutions de <m>(\mathcal S_2)</m>, on l'échelonne à coups de pivot de Gauss.</p>
+     
+     <p>On écrit la matrice augmentée du système:</p>
+     <me>
+      \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         2\amp -2\amp -1 \amp  3\amp  3\cr
+        -1\amp  1 \amp -1 \amp 0\amp -3\cr
+        \end{array}
+        \right)
+     </me>
+      <p>On commence par se débarrasser des coefficients sous le pivot de la première colonne en faisant <m>L_2 \leftarrow L_2-2L_1</m> et <m>L_3\leftarrow L_3+L_1</m>, ce qui donne</p>
+     <me>
+      \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp -2 \amp 2\amp -2\cr
+        \end{array}
+        \right)
+     </me>
+  <p>Plus qu'à éliminer le <m>-2</m> sous le deuxième pivot sur la dernière ligne: <m>L_3 \leftarrow L_3+2L_2</m> nous donne</p>
+  <me>  \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp 0 \amp 0\amp 0\cr
+        \end{array}
+        \right)</me>
+        <p>Le système est échelonné : il n'a pas de ligne contradictoire, et il a une ligne nulle.</p>
+  <p>Il y deux pivots, donc le rang du système 2, et les pivots correspondent à deux inconnues principales <m>u</m> et <m>y</m>. Il reste deux inconnues libres <m>x</m> et <m>z</m>.</p>
+  <p><m>\leadsto</m> il y a donc une infinité de solutions (et le rang n'est pas 3).</p></feedback> 
+    </choice>
+
+
+       <choice correct="no"><statement><p><m>(\mathcal S_2)</m> n'a aucune solution</p></statement>
+     <feedback>
+      <p>Pour déterminer le rang et le nombre de solutions de <m>(\mathcal S_2)</m>, on l'échelonne à coups de pivot de Gauss.</p>
+     
+     <p>On écrit la matrice augmentée du système:</p>
+     <me>
+      \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         2\amp -2\amp -1 \amp  3\amp  3\cr
+        -1\amp  1 \amp -1 \amp 0\amp -3\cr
+        \end{array}
+        \right)
+     </me>
+      <p>On commence par se débarrasser des coefficients sous le pivot de la première colonne en faisant <m>L_2 \leftarrow L_2-2L_1</m> et <m>L_3\leftarrow L_3+L_1</m>, ce qui donne</p>
+     <me>
+      \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp -2 \amp 2\amp -2\cr
+        \end{array}
+        \right)
+     </me>
+  <p>Plus qu'à éliminer le <m>-2</m> sous le deuxième pivot sur la dernière ligne: <m>L_3 \leftarrow L_3+2L_2</m> nous donne</p>
+  <me>  \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp 0 \amp 0\amp 0\cr
+        \end{array}
+        \right)</me>
+        <p>Le système est échelonné : il n'a pas de ligne contradictoire, et il a une ligne nulle.</p>
+  <p>Il y deux pivots, donc le rang du système 2, et les pivots correspondent à deux inconnues principales <m>u</m> et <m>y</m>. Il reste deux inconnues libres <m>x</m> et <m>z</m>.</p>
+  <p><m>\leadsto</m> il y a donc une infinité de solutions (et le rang n'est pas 3).</p></feedback> 
+  </choice>
+
+
+       <choice correct="no"><statement><p><m>(\mathcal S_2)</m> a une unique solution</p></statement>
+     <feedback>
+      <p>Pour déterminer le rang et le nombre de solutions de <m>(\mathcal S_2)</m>, on l'échelonne à coups de pivot de Gauss.</p>
+     
+     <p>On écrit la matrice augmentée du système:</p>
+     <me>
+      \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         2\amp -2\amp -1 \amp  3\amp  3\cr
+        -1\amp  1 \amp -1 \amp 0\amp -3\cr
+        \end{array}
+        \right)
+     </me>
+      <p>On commence par se débarrasser des coefficients sous le pivot de la première colonne en faisant <m>L_2 \leftarrow L_2-2L_1</m> et <m>L_3\leftarrow L_3+L_1</m>, ce qui donne</p>
+     <me>
+      \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp -2 \amp 2\amp -2\cr
+        \end{array}
+        \right)
+     </me>
+  <p>Plus qu'à éliminer le <m>-2</m> sous le deuxième pivot sur la dernière ligne: <m>L_3 \leftarrow L_3+2L_2</m> nous donne</p>
+  <me>  \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp 0 \amp 0\amp 0\cr
+        \end{array}
+        \right)</me>
+        <p>Le système est échelonné : il n'a pas de ligne contradictoire, et il a une ligne nulle.</p>
+  <p>Il y deux pivots, donc le rang du système 2, et les pivots correspondent à deux inconnues principales <m>u</m> et <m>y</m>. Il reste deux inconnues libres <m>x</m> et <m>z</m>.</p>
+  <p><m>\leadsto</m> il y a donc une infinité de solutions (et le rang n'est pas 3).</p></feedback> 
+ </choice>
+
+
+       
+       <choice correct="yes"><statement><p><m>(\mathcal S_2)</m> a  une infinité de solutions</p></statement>
+       <feedback><p>C'est ça !</p>
+</feedback>
+    </choice>
+    </choices>
+
+  </exercise>
+
+   <exercise  exercise-interactive="fillin-basic" >
+        <statement>
+        <p>Si <m>(\mathcal S_2)</m> a une unique solution, donner la solution.</p>
+        <p>Si <m>(\mathcal S_2)</m> a une infinité de solutions, donner la solution <m>(u,x,y,z)</m> telle que <m>x=1,y=2</m>.</p>
+        <p>Si <m>(\mathcal S_2)</m> n'a aucune solution, taper <m>\boxed{\text{impossible}}</m>.</p>
+
+        <p>
+         Réponse: <var />
+        </p>
+      </statement><setup>
+        <var>
+        <condition string="2 1 2 1">
+        <feedback>
+          <p>
+            C'est ça !
+          </p>
+        </feedback>
+        </condition>
+        <condition string="dfjgq">
+        <feedback>
+          <p>On trouve l'ensemble des solutions en résolvant le système à coups de pivot de Gauss. On a déjà fait l'échelonnage de la matrice augmentée à la question précédente, on a obtenu :</p>
+            <me>  \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp -1\amp  2\amp  1\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp 0 \amp 0\amp 0\cr
+        \end{array}
+        \right)</me>
+        <p>On termine le bien-échelonnage en faisant <m>L_1 \leftarrow L_1 + L_2</m>: </p>
+         <me>  \left(
+        \begin{array}{cccc|c}
+         1\amp -1 \amp 0\amp  1\amp  2\cr
+         0\amp 0\amp 1 \amp  -1\amp  1\cr
+        0\amp  0 \amp 0 \amp 0\amp 0\cr
+        \end{array}
+        \right)</me>
+  <p>Le système  a deux inconnues principales <m>u</m> et <m>y</m> et deux inconnues libres <m>x</m> et <m>z</m>. On retraduit en système:</p>
+  <me>(\mathcal S_2)  \iff \begin{cases}
+    u - x + z\amp = 2\\
+     y - z\amp  = 1\\
+     0 \amp = 0
+  \end{cases}
+  \iff
+  \begin{cases}
+    u \amp = 2+x-z\\
+     y \amp  = 1+z\\
+     0 \amp = 0
+  \end{cases}
+</me>
+<p>L'ensemble des solutions est donc </p>
+<me>\left\{\begin{pmatrix} 2+x-z \\ x \\ 1+z\\ z\end{pmatrix},x,z\in\R\right\}</me>
+<p>La solution telle que <m>x=1</m> et <m>y=1+z=2</m> est donc donnée par le choix d'inconnues libres <m>x=1,z=1</m>, donc</p>
+<me>\boxed{(2,1,2,1)}</me>
+        </feedback>
+        </condition>
+        </var>
+      </setup></exercise>
+  </exercises>
+
+</section>
+
+<section>
+  <title>Entraînez-vous ! (Niveau 2)</title>
+
+  <exercises>
+    <title>Système à paramètre</title>
+    <introduction>
+      <p>On considère le système:</p>
+           <me>
+       (\mathcal S_a) \quad \begin{cases}
+\begin{array}{rcrcrcr}
+  x\amp +\amp y\amp -\amp z\amp=\amp 1\cr
+  2x\amp +\amp 3y\amp +\amp az\amp=\amp 3\cr
+  x\amp +\amp ay\amp +\amp 3z\amp=\amp 2\cr
+  \end{array}
+\end{cases}
+</me>
+    </introduction>
+     <exercise  exercise-interactive="fillin-basic" >
+        <statement><p>Donner la valeur de <m>a</m> telle que <m>(\mathcal S_a)</m> a une infinité de solutions:</p>
+
+        <p>
+         Réponse: <var />
+        </p>
+      </statement><setup>
+        <var>
+        <condition number="2">
+        <feedback>
+          <p>
+            C'est ça !
+          </p>
+        </feedback>
+        </condition>
+        <condition string="dfjgq">
+        <feedback>
+          <p>On va échelonner le système par la méthode du pivot de Gauss. On commence par écrire la matrice augmentée:</p>
+          <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            2\amp 3\amp a\amp 3\cr
+            1\amp  a\amp  3\amp 2\cr
+           \end{array}\right)
+          </me>
+          <p>Le premier coefficient de la première ligne est non nul et c'est un 1, on peut donc s'en servir comme pivot pour éliminer
+            les autres coefficients de la première colonne, via les opérations <m>L_2 \leftarrow L_2 - 2 L_1</m> et <m>L_3 \leftarrow L_3 - L_1</m>:</p>
+           <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  a-1\amp  4\amp 1\cr
+           \end{array}\right)
+          </me>
+
+<p>On a maintenant un deuxième pivot sur la deuxième ligne, on l'utilise pour éliminer le coefficient en dessous 
+   via <m>L_3 \leftarrow L_3-(a-1)L_2</m>, ce qui donne:</p>
+     <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp  4-(a-1)(a+2)\amp 2-a\cr
+           \end{array}\right)
+          </me>
+
+
+<p>On factorise :  <m>4-(a-1)(a+2)=-a^2-a+6=(2-a)(3+a)</m> ce qui donne</p>
+
+ <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp (2-a)(3+a) \amp 2-a\cr
+           \end{array}\right)
+          </me>
+
+ <p> Si <m>a=2</m>, la troisième ligne est <m>0=0</m> et on a la matrice augmentée échelonnée</p>
+  <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp 4\amp 1\cr
+            0\amp  0\amp 0 \amp 0\cr
+           \end{array}\right)
+          </me>
+
+  <p>Il n'y a pas de ligne contradictoire, et il y a deux pivots correspondant à deux inconnues principales <m>x</m> et <m>y</m>
+    . Il reste une inconnue libre, <m>z</m>, donc il y a une infinité de solutions.</p>
+            </feedback>
+        </condition>
+        </var>
+      </setup>
+    </exercise>
+
+    <exercise  exercise-interactive="fillin-basic" >
+        <statement><p>Dans ce cas, donner la solution <m>(x,y,z)</m> telle que <m>z=1</m> :</p>
+
+        <p>
+         Réponse: <var />
+        </p>
+      </statement><setup>
+        <var>
+        <condition string="5 -3 1">
+        <feedback>
+          <p>
+            C'est ça !
+          </p>
+        </feedback>
+        </condition>
+        <condition string="dfjgq">
+        <feedback>
+          <p> Si <m>a=2</m>, on obtient la matrice augmentée suivante après échelonnage:</p>
+           <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp 4\amp 1\cr
+            0\amp  0\amp 0 \amp 0\cr
+           \end{array}\right)
+          </me>
+          <p>On termine le bien-échelonnage en faisant <m>L_1 \leftarrow L_1 -L_2</m> pour éliminer le coefficient au-dessus du deuxième pivot:</p>
+          <me>
+             \left(\begin{array}{ccc|c}
+            1\amp 0\amp -5\amp 0\cr
+            0\amp 1\amp 4\amp 1\cr
+            0\amp  0\amp 0 \amp 0\cr
+           \end{array}\right)
+            </me>
+            <p>On retraduit en système :</p>
+             <me>
+               \begin{cases}
+           \begin{array}{rcrcrcr}
+             x\amp +\amp \amp -\amp 5z\amp =\amp 0\cr
+                \amp \amp y\amp +\amp 4z\amp =\amp 1\cr
+                \amp\amp\amp\amp 0 \amp = \amp 0 \cr
+  \end{array}
+  \end{cases} \iff  \begin{cases}
+  x\amp =5z\\
+  y\amp =1-4z\\
+  \end{cases}
+</me>
+<p>L'ensemble des solutions est donc infini:</p>
+<me>\left\{\begin{pmatrix}5z\\ 1-4z\\z\end{pmatrix},z \in \mathbb R\right\}</me>
+<p>La solution telle que <m>z=1</m> est donc <m>(5\cdot 1, 1-4\cdot 1,1)=(5,-3,1)</m>.</p>
+        </feedback>
+        </condition>
+        </var>
+      </setup>
+    </exercise>
+
+    <exercise  exercise-interactive="fillin-basic" >
+        <statement><p>Donner la valeur de <m>a</m> telle que <m>(\mathcal S_a)</m> n'a aucune solution:</p>
+
+        <p>
+         Réponse: <var />
+        </p>
+      </statement><setup>
+        <var>
+        <condition string="-3">
+        <feedback>
+          <p>
+            C'est ça !
+          </p>
+        </feedback>
+        </condition>
+        <condition string="dfjgq">
+         <feedback>
+          <p>On va échelonner le système par la méthode du pivot de Gauss. On commence par écrire la matrice augmentée:</p>
+          <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            2\amp 3\amp a\amp 3\cr
+            1\amp  a\amp  3\amp 2\cr
+           \end{array}\right)
+          </me>
+          <p>Le premier coefficient de la première ligne est non nul et c'est un 1, on peut donc s'en servir comme pivot pour éliminer
+            les autres coefficients de la première colonne, via les opérations <m>L_2 \leftarrow L_2 - 2 L_1</m> et <m>L_3 \leftarrow L_3 - L_1</m>:</p>
+           <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  a-1\amp  4\amp 1\cr
+           \end{array}\right)
+          </me>
+
+<p>On a maintenant un deuxième pivot sur la deuxième ligne, on l'utilise pour éliminer le coefficient en dessous 
+   via <m>L_3 \leftarrow L_3-(a-1)L_2</m>, ce qui donne:</p>
+     <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp  4-(a-1)(a+2)\amp 2-a\cr
+           \end{array}\right)
+          </me>
+
+
+<p>On factorise :  <m>4-(a-1)(a+2)=-a^2-a+6=(2-a)(3+a)</m> ce qui donne</p>
+
+ <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp (2-a)(3+a) \amp 2-a\cr
+           \end{array}\right)
+          </me>
+
+
+
+<p> Si <m>a=-3</m>, en retraduisant en système, on voit que la dernière ligne est <m>0=-5</m>, ce qui est une contradiction: le système n'a aucune solution.</p>
+        </feedback>
+        </condition>
+        </var>
+      </setup>
+    </exercise>
+
+    <exercise  exercise-interactive="fillin-basic" >
+        <statement><p>Dans les autres cas, <m>(\mathcal S_a)</m> a une unique solution.</p>
+
+        <p>Quelle est la valeur de <m>a</m> pour laquelle cette solution est <m>\left(1,\dfrac17,\dfrac17\right)</m> ?</p>
+
+        <p>
+         Réponse: <var />
+        </p>
+      </statement><setup>
+        <var>
+        <condition string="4">
+        <feedback>
+          <p>
+            C'est ça !
+          </p>
+        </feedback>
+        </condition>
+        <condition string="dfjgq">
+        <feedback>
+          <p>On va échelonner le système par la méthode du pivot de Gauss. On commence par écrire la matrice augmentée:</p>
+          <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            2\amp 3\amp a\amp 3\cr
+            1\amp  a\amp  3\amp 2\cr
+           \end{array}\right)
+          </me>
+          <p>Le premier coefficient de la première ligne est non nul et c'est un 1, on peut donc s'en servir comme pivot pour éliminer
+            les autres coefficients de la première colonne, via les opérations <m>L_2 \leftarrow L_2 - 2 L_1</m> et <m>L_3 \leftarrow L_3 - L_1</m>:</p>
+           <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  a-1\amp  4\amp 1\cr
+           \end{array}\right)
+          </me>
+
+<p>On a maintenant un deuxième pivot sur la deuxième ligne, on l'utilise pour éliminer le coefficient en dessous 
+   via <m>L_3 \leftarrow L_3-(a-1)L_2</m>, ce qui donne:</p>
+     <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp  4-(a-1)(a+2)\amp 2-a\cr
+           \end{array}\right)
+          </me>
+
+
+<p>On factorise :  <m>4-(a-1)(a+2)=-a^2-a+6=(2-a)(3+a)</m> ce qui donne</p>
+
+ <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp (2-a)(3+a) \amp 2-a\cr
+           \end{array}\right)
+          </me>
+
+          <p> Si <m>a\neq 2</m> et <m>a\neq -3</m>, <m>(2-a)(3+a)\neq 0</m> et on peut donc faire <m>L_3 \leftarrow \dfrac{1}{(2-a)(3+a)L_3}</m>:</p>
+          
+          <me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp -1\amp 1\cr
+            0\amp 1\amp a+2\amp 1\cr
+            0\amp  0\amp 1 \amp \frac{1}{3+a}\cr
+           \end{array}\right)
+          </me>
+          <p>Le système est de rang 3: il y a trois pivots pour trois inconnues, donc pas d'inconnues libres, et pas d'inconnue libre.
+             Donc le système admet une unique solution, qu'on va obtenir en terminant le bien échelonnage. Pour cela, on commence par éliminer
+             les coefficients au-dessus du dernier pivot en faisant <m>L_2 \leftarrow L_2 - (a+2)L_3</m> et <m> L_1 \leftarrow L_1 + L_3</m>:</p>
+<me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp 0\amp 1+\frac{1}{3+a}\cr
+            0\amp 1\amp 0\amp 1 - \frac{2+a}{3+a}\cr
+            0\amp  0\amp 1 \amp \frac{1}{3+a}\cr
+           \end{array}\right) = 
+           \left(\begin{array}{ccc|c}
+            1\amp 1\amp 0\amp \frac{4+a}{3+a}\cr
+            0\amp 1\amp 0\amp \frac{1}{3+a}\cr
+            0\amp  0\amp 1 \amp \frac{1}{3+a}\cr
+           \end{array}\right)
+          </me>
+<p>On termine en éliminant le coefficient au-dessus du deuxième pivot, via <m>L_1 \leftarrow L_1 - L_2</m> :</p>
+<me> 
+           \left(\begin{array}{ccc|c}
+            1\amp 0\amp 0\amp \frac{4+a}{3+a} -\frac{1}{3+a} \cr
+            0\amp 1\amp 0\amp \frac{1}{3+a}\cr
+            0\amp  0\amp 1 \amp \frac{1}{3+a}\cr
+           \end{array}\right)
+           =
+           \left(\begin{array}{ccc|c}
+            1\amp 0\amp 0\amp 1 \cr
+            0\amp 1\amp 0\amp \frac{1}{3+a}\cr
+            0\amp  0\amp 1 \amp \frac{1}{3+a}\cr
+           \end{array}\right)
+          </me>
+          <p>En retraduisant en système, on trouve l'unique solution:</p>
+          <me>
+            \begin{cases}
+            x\amp = 1 \\ y \amp = \frac{1}{3+a}\\ z \amp =  \frac{1}{3+a}
+            \end{cases}
+          </me>
+<p>Donc, pour que la solution soit <m>\left(1,\dfrac1{a+3},\dfrac1{a+3}\right)=\left(1,\dfrac17,\dfrac17\right)</m>, on doit avoir <m>a=4</m>.</p>
+
+        </feedback>
+        </condition>
+        </var>
+      </setup>
+    </exercise>
+
+
+    </exercises>
+
+
+</section>
+<!-- 
+<section>
+  <title>Erreurs fréquentes</title>
+
+
+   <exercises>
+      <title>Cherchez l'erreur</title>
+    <introduction>
+        <p>Cliquez sur les parties de la réponse qui posent problème. Elles sont alors surlignées en jaune. Quand vous pensez avoir localisé toutes les erreurs, cliquez sur "Check me!" pour vérifier les réponses !</p>
+      </introduction>
+
+
+             <exercise>
+
+                    <statement>
+                      <p><term>Question:</term> Résoudre le système linéaire:</p>
+                      <me>(\mathcal S)\ 
+                        \begin{cases}\begin{array}{rcrcrcrcr}  \amp \amp y\amp +\amp z\amp =\amp 0\cr x\amp \amp \amp +\amp z\amp =\amp 0\cr x\amp +\amp y\amp \amp \amp =\amp 0\cr \end{array}    \end{cases}
+                      </me>                      
+                    </statement>
+
+                    <areas>
+                        <p><term>Réponse:</term>  On résoud le système avec la méthode du pivot de Gauss. <area>On commence donc par éliminer les <m>x</m></area> sur les lignes <m>L_2</m> et <m>L_3</m> en faisant <area><m>L_2 \leftarrow L_2-L_3</m>,<m>L_3\leftarrow L_3-L_2</m></area>, ce qui donne</p>
+                        <me>
+                           (\mathcal S)\ \iff\begin{cases}\begin{array}{rcrcrcrcr} \amp   y\amp +\amp z\amp =\amp 0\cr - \amp y \amp +\amp z\amp =\amp 0\cr  \amp y\amp -\amp z\amp =\amp 0\cr \end{array}    \end{cases}
+                        </me>
+                        <p><area correct="no">On élimine ensuite les <m>y</m> sur <m>L_2</m> et <m>L_3</m></area> en faisant <area correct="no"><m>L_2\leftarrow L_2 + L_1</m></area>, <area correct="no"><m>L_3\leftarrow L_3 - L_1</m></area> :</p>
+                        <me>
+                           \begin{cases}\begin{array}{rcrcrcrcr} \amp   y\amp +\amp z\amp =\amp 0\cr  \amp  \amp  \amp 2z\amp =\amp 0\cr  \amp \amp -\amp 2z\amp =\amp 0\cr \end{array}    \end{cases}
+                        </me>
+                        <p>On termine l'échelonnage en faisant <area correct="no"><m>L_3\leftarrow L_3 + L_2</m></area>:</p>
+                          <me>
+                           \begin{cases}\begin{array}{rcrcrcrcr} \amp   y\amp +\amp z\amp =\amp 0\cr   \amp  \amp  \amp 2z\amp =\amp 0\cr  \amp \amp \amp 0\amp =\amp 0\cr \end{array}    \end{cases} \iff \begin{cases} y\amp =0 \\ z\amp=0\end{cases}
+                        </me>
+                        <p>On obtient que le système admet une <area correct="no">unique</area> solution <area><m>(0,0)</m></area>.</p>
+                    </areas>
+                    <feedback>
+                      <ul>
+                        <li><q>On commence donc par éliminer les <m>x</m></q> : effectivement, c'est souvent la première étape du pivot de Gauss. Mais pour ça, il faut utiliser les <m>x</m> de la première ligne pour ne plus en avoir en dessous, pas jeter tous les <m>x</m> ! Ici, c'est vrai, il n'y a <em>pas</em> de <m>x</m> sur la première ligne, mais on peut arranger ça en échangeant <m>L_1</m> et <m>L_2</m> par exemple.</li>
+
+                        <li><p><q><m>L_2 \leftarrow L_2-L_3</m>,<m>L_3\leftarrow L_3-L_2</m></q> : ça a l'air d'une bonne idée, mais en fait si on fait ça, on remplace les deux lignes <m>L_2</m> et <m>L_3</m>, qui donnent deux informations différentes, par <m>(L_2 - L_3)</m> et <m>(L_3-L_2)</m>. Mais ces deux nouvelles lignes donnent en fait la même information : les deux nous disent que <m>y=z</m>. </p>
+                        <p>Pour éviter de tomber dans ce genre de panneau, le mieux est de <em>toujours</em> appliquer les opérations <m>L_i \leftarrow L_i + \lambda L_j</m> <em>du haut vers le bas</em>: on utilise les lignes du haut pour modifier celles d'en-dessous, et pas dans l'autre sens. Si on veut faire ça, <em>d'abord</em> on échange deux lignes pour que la ligne qui nous arrange soit en haut, et ensuite on descent.</p></li>
+
+                        <li><p><q>On élimine ensuite les <m>y</m>  en faisant <m>L_2\leftarrow L_2 + L_1</m>, <m>L_3\leftarrow L_3 - L_1</m></q>: cette étape serait effectivement correcte, si le système n'était pas déjà faux.</p></li>
+                        <li><p><q>On termine l'échelonnage en faisant <m>L_3\leftarrow L_3 + L_2</m></q> : là aussi, ce serait correct sans l'erreur au début.</p></li>
+
+                        <li><p><q>le système admet une unique solution <m>(0,0)</m></q>: ça par contre, c'est faux ! Les solutions d'un système à 3 inconnues sont forcément des triplets <m>(a,b,c)</m>, et non des couples <m>(a,b)</m>, car à la fin, on doit pouvoir remplacer les inconnues par les valeurs qu'on a trouvées dans le système d'origine.</p>
+                        <p>Pour el dire autrement, un système qui a trois inconnues au début a toujours trois inconnues à la fin: tout ce qui change, c'est ce qu'on sait sur ces inconnues. Ici (si les étapes précédentes avaient été correctes) on aurait trouvé <m>y=0,z=0</m>, et pas d'information sur <m>x</m>. Ca ne veut pas dire que <m>x</m> n'existe plus, simplement qu'il n'a aucune contrainte: il peut prendre n'importe quelle valeur.</p>
+                        <p>Dans ce cas, si on avait échelonné correctement un système à trois inconnues et abouti à <m>y=0,z=0</m>, on aurait une <em>infinité</em> de solutions: <m>\{(x,0,0), x\in \R\}</m>.</p></li>
+                      </ul>
+
+                      <p>Pour terminer, voici une résolution correcte:</p>
+                      <md>
+                        <mrow>(\mathcal S)\ 
+                        \begin{cases}\begin{array}{rcrcrcrcr}  \amp \amp y\amp +\amp z\amp =\amp 0\cr x\amp \amp \amp +\amp z\amp =\amp 0\cr x\amp +\amp y\amp \amp \amp =\amp 0\cr \end{array}    \end{cases} \amp\iff  \begin{cases}\begin{array}{rcrcrcrcr}   x\amp \amp \amp +\amp z\amp =\amp 0\cr \amp \amp y\amp +\amp z\amp =\amp 0\cr x\amp +\amp y\amp \amp \amp =\amp 0\cr \end{array}    \end{cases}</mrow>
+                        <mrow>\amp\iff  \begin{cases}\begin{array}{rcrcrcrcr}   x\amp \amp \amp +\amp z\amp =\amp 0\cr \amp \amp y\amp +\amp z\amp =\amp 0\cr \amp \amp y\amp- \amp z\amp =\amp 0\cr \end{array}    \end{cases}</mrow>
+                        <mrow>\amp\iff  \begin{cases}\begin{array}{rcrcrcrcr}   x\amp \amp \amp +\amp z\amp =\amp 0\cr \amp \amp y\amp +\amp z\amp =\amp 0\cr \amp \amp \amp- \amp 2z\amp =\amp 0\cr \end{array}    \end{cases}</mrow>
+                      </md>
+                      <p>(avec les opérations <m>L_1\leftrightarrow L_2, L_3\leftarrow L_3-L_1, L_3 \leftarrow L_3 - L_2</m>)</p>
+                      <p><m>\leadsto</m> En remontant, on trouve <m>z=0,y=0,x=0</m> : il y a donc une unique solution <m>(0,0,0)</m>.</p>
+                    </feedback>
+
+                  </exercise>
+
+                      <exercise>
+
+                    <statement>
+                      <p><term>Question:</term> Déterminer, en fonction du paramètre <m>b</m>, l'ensemble des solutions du système linéaire:</p>
+                      <me>(\mathcal S_b)\ 
+                        \begin{cases}\begin{array}{rcrcrcrcr}  x\amp+ \amp 2y\amp +\amp 3z\amp =\amp 4\cr x\amp +\amp by \amp +\amp 4z\amp =\amp 6\cr x\amp +\amp 2y\amp +\amp (b+2)z \amp =\amp 6\cr \end{array}    \end{cases}
+                      </me>                      
+                    </statement>
+
+                    <areas>
+                        <p><term>Réponse:</term>  On échelonne le système avec la méthode du pivot de Gauss: <area correct='no'>on commence donc par éliminer les <m>x</m></area> sur les lignes <m>L_2</m> et <m>L_3</m> en faisant <area  correct='no'><m>L_2 \leftarrow L_2-L_1</m>,<m correct='no'>L_3\leftarrow L_3-L_1</m></area>, ce qui donne</p>
+                         <me>(\mathcal S_b) \iff
+                       \begin{cases}\begin{array}{rcrcrcrcr}  x\amp+ \amp 2y\amp +\amp 3z\amp =\amp 4\cr
+                         \amp \amp (b-2) y \amp +\amp z\amp =\amp 2\cr
+                          \amp \amp \amp \amp (b-1)z \amp =\amp 2\cr \end{array}    \end{cases}
+                      </me>   
+                        <p><area correct="no">Le système est échelonné !</area></p>
+                        <p>Il y a <area>deux</area> cas à traiter: <m>\boxed{b=1}</m> et <m>\boxed{b\neq 1}</m>.</p>
+                        <ul>
+                          <li><p><term>Cas <m>\boxed{b=1}</m></term>: le système donne</p>
+                           <me>(\mathcal S_1) \iff
+                       \begin{cases}\begin{array}{rcrcrcrcr}  x\amp+ \amp 2y\amp +\amp 3z\amp =\amp 4\cr
+                         \amp -\amp y \amp +\amp z\amp =\amp 2\cr
+                          \amp \amp \amp \amp 0 \amp =\amp 2\cr \end{array}    \end{cases}
+                      </me>  
+                      <p><m>\leadsto</m> La ligne <area correct="no"><m>(L_3)\ 0=2</m> est contradictoire</area>, donc <m>(\mathcal S_1)</m> n'admet <area correct="no">aucune</area> solution.</p></li>
+                      <li><p><term>Cas <m>\boxed{b\neq 1}</m></term>: le système donne</p>
+                           <me>(\mathcal S_b) \iff
+                           \begin{cases}
+                             x+  2y + 3z = 4\\
+                           (b-2) y  = 2-\dfrac{2}{b-1} = \dfrac{2b-4}{b-1}\\
+                           z  = \dfrac{2}{b-1}\\    \end{cases}
+                      </me>  
+                      <p>d'où, <area>en divisant <m>(L_2)</m> par <m>b-2</m></area>:</p>
+                       <me>(\mathcal S_b) \iff
+                           \begin{cases}
+                             x \amp =4 - \dfrac{4}{b-1}- \dfrac{6}{b-1} = \dfrac{4b-14}{b-1}\\
+                            y \amp = \dfrac{2b-4}{(b-1)(b-2)} = \dfrac{2}{b-1}\\
+                           z \amp = \dfrac{2}{b-1}\\    \end{cases}
+                      </me> 
+                      <p><m>\leadsto</m> Le système admet  <area correct="yes">une infinité de solutions</area>: l'ensemble des solutions est</p>
+                      <p><area><m>\left\{\left(\dfrac{4b-14}{b-1},\dfrac{2}{b-1},\dfrac{2}{b-1}\right), b \in \R\setminus\{1\}\right\}</m></area></p></li>
+                    </ul>
+                  </areas>
+                  <feedback>
+                    <ul>
+                      <li>L'échelonnage est correct, on utilise la première ligne pour éliminer les <m>x</m> sur les deux suivantes, et on n'a alors plus de <m>y</m> non plus sur la troisième, donc l'échelonnage est terminé.</li>
+                      <li><p><q>Il y a deux cas à traiter</q>: non, comme on va le voir, il y en a 3 :  <m>\boxed{b=1}</m>,  <m>\boxed{b=2}</m> et <m>\boxed{b\neq 1,b\neq 2}</m>.</p>
+                      <ul><li><p>Dans le cas <m>b=1</m>, on aboutit en effet à une contradiction, donc il n'y a effectivement pas de solution.</p></li>
+                      <li><p>Par contre, dans le cas <m>b\neq 1</m>, on trouve bien <m>z=\dfrac{2}{b-1}</m>, mais on ne peut pas diviser <m>L_2</m> par <m>b-2</m> si <m>b=2</m> : il faut donc traiter ce cas à part.</p>
+                      <p>Si <m>b=2</m>, le système devient</p>
+                      <me>(\mathcal S_2) \iff
+                           \begin{cases}
+                             x+  2y + 3z \amp= 4\\
+                             0 + z \amp = 2\\
+                           z \amp = 2\\    \end{cases} \iff \begin{cases}x\amp = 4-2-2y = 1-2y \\z\amp=2 \end{cases}</me>
+                           <p><m>\leadsto</m> Il y a une infinité de solutions, qu'on peut exprimer en fonction de l'inconnue libre <m>y</m>: <m>\{(1-2y,y,2),y\in \R\}</m>.</p>
+                      <p>Si <m>b\neq 1</m> et <m>b\neq 2</m>, alors la fin de la résolution proposée est correcte: on trouve</p>
+                         <me>(\mathcal S_b) \iff
+                           \begin{cases}
+                             x \amp =4 - \dfrac{4}{b-1}- \dfrac{6}{b-1} = \dfrac{4b-14}{b-1}\\
+                            y \amp = \dfrac{2b-4}{(b-1)(b-2)} = \dfrac{2}{b-1}\\
+                           z \amp = \dfrac{2}{b-1}\\    \end{cases}
+                      </me> </li>
+                    </ul></li>
+                    <li><p><q>Le système admet  une infinité de solutions</q> : non , dans chacun de ces cas (<m>b=0,b=\pi,b=\sqrt{37}-4...</m>) le système <m>(S_b)</m> admet une unique solution <m>\left(\dfrac{4b-14}{b-1},\dfrac{2}{b-1},\dfrac{2}{b-1}\right)</m>.</p>
+                    <p>Cette solution prend une valeur différent pour chaque <m>b</m> car <em>ce n'est pas le même système qu'on résoud!</em></p>
+                    <p>Par exemple, du coup, avec <m>b=0</m>, on a un système</p>
+                    <me>(\mathcal S_0)\ 
+                        \begin{cases}\begin{array}{rcrcrcrcr}  x\amp+ \amp 2y\amp +\amp 3z\amp =\amp 4\cr x\amp \amp  \amp +\amp 4z\amp =\amp 6\cr x\amp +\amp 2y\amp +\amp 2z \amp =\amp 6\cr \end{array}    \end{cases}</me>
+                        <p>qui a une unique solution <m>\left(14,-2,-2\right)</m></p>
+                        <p>Et avec <m>b=\pi</m> on a un <em>autre</em> système</p>
+                        <me>(\mathcal S_\pi)\ 
+                        \begin{cases}\begin{array}{rcrcrcrcr}  x\amp+ \amp 2y\amp +\amp 3z\amp =\amp 4\cr x\amp +\amp \pi y \amp +\amp 4z\amp =\amp 6\cr x\amp +\amp 2y\amp +\amp (\pi+2)z \amp =\amp 6\cr \end{array}    \end{cases}
+                      </me> 
+                       <p>qui a une unique solution <m>\left(\dfrac{4\pi-14}{\pi-1},\dfrac{2}{\pi-1},\dfrac{2}{\pi-1}\right)</m>.</p>
+                       <p>Et bien sûr, <m>\left(\dfrac{4\pi-14}{\pi-1},\dfrac{2}{\pi-1},\dfrac{2}{\pi-1}\right)</m> n'est pas solution de <m>(\mathcal S_0)</m>, et <m>\left(14,-2,-2\right)</m> n'est pas solution de <m>(\mathcal S_\pi)</m>.</p>
+                       <p>En fait, résoudre un système à paramètre, c'est résoudre <em>une infinité de systèmes différents d'un seul coup</em>, un système différent pour chaque valeur du paramètre, avec chacun son propre ensemble de solutions.</p>
+                     </li>
+                  </ul>
+
+                  </feedback>
+                  </exercise>
+
+
+            <exercise label="clickable-text">
+
+                    <statement>
+                      <p><term>Question:</term> Déterminer l'ensemble <m>E_\alpha</m> des solutions du système suivant dépendant d'un paramètre <m>\alpha \in \R</m>:</p>
+                      <me>\mathcal S(\alpha)
+                        \begin{cases}\begin{array}{rcrcrcrcr}  -\alpha x\amp +\amp y\amp +\amp z\amp =\amp -2\cr x\amp -\amp \alpha y\amp +\amp z\amp =\amp 1\cr x\amp +\amp y\amp -\amp \alpha z\amp =\amp 1\cr \end{array}    \end{cases}
+                      </me>                      
+                    </statement>
+
+                    <areas>
+                        <p><term>Réponse:</term> On échelonne le système par la méthode du pivot de Gauss: on commence par faire <area><m>L_2 \leftarrow L_2+\dfrac1{\alpha}L_1</m></area> et  <area><m>L_3 \leftarrow L_3+\dfrac1{\alpha}L_1</m></area>, ce qui donne </p>
+                        <me> \begin{cases}\begin{array}{rcrcrcrcr}  
+                          -\alpha x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp \left(-\alpha+\frac1{\alpha}\right) y\amp +\amp \left(1+\frac1{\alpha}\right) z\amp =\amp 1-\frac{2}{\alpha}\cr
+                          \amp \amp \left(1+\frac1{\alpha}\right) y\amp +\amp \left(- \alpha +\frac1{\alpha}\right) z\amp =\amp 1-\frac{2}{\alpha}\cr
+                           \end{array}   \end{cases}
+                         </me>
+                          <p>Pour se débarrasser des fractions, on fait <area><m>L_2\leftarrow \alpha L_2</m></area> et <area><m>L_3\leftarrow \alpha L_3</m></area>, ce qui donne</p>
+                          <me> \begin{cases}\begin{array}{rcrcrcrcr}  
+                          -\alpha x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp \left(-\alpha^2+1\right) y\amp +\amp \left(\alpha+1\right) z\amp =\amp \alpha-2\cr
+                          \amp \amp \left(\alpha+1\right) y\amp +\amp \left(- \alpha^2 +1\right) z\amp =\amp \alpha-2\cr
+                           \end{array}   \end{cases}
+                         </me>
+                         <p>Pour terminer l'échelonnage, on fait maintenant <area><m>L_3 \leftarrow L_3- \left(\dfrac{\alpha+1}{-\alpha^2+1}\right) L_2</m></area>; mais</p>
+                          <me>-\alpha^2+1 = 1-\alpha^2 = (1-\alpha)(1+\alpha) \leadsto \dfrac{\alpha+1}{-\alpha^2+1} = \dfrac{1}{1-\alpha},</me>
+                          <p> donc <area>ceci équivaut à</area> <area><m>L_3 \leftarrow L_3 - \dfrac{1}{1-\alpha}L_2</m></area>,  et on trouve</p>
+                             <me> \begin{cases}\begin{array}{rcrcrcrcr}  
+                          -\alpha x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp \left(-\alpha^2+1\right) y\amp +\amp \left(\alpha+1\right) z\amp =\amp \alpha-2\cr
+                          \amp \amp \amp \amp \left(- \alpha^2 +1 - \dfrac{\alpha+1}{1-\alpha}\right) z\amp =\amp (\alpha-2) - \dfrac{\alpha -2 }{1-\alpha}\cr
+                           \end{array}   \end{cases}
+                         </me>
+                         <p>On simplifie les coefficients <fn>Là, les calculs sont bons, ne vous embêtez pas</fn>:</p>    
+                         <me> \begin{cases}\begin{array}{rcrcrcrcr}  
+                          -\alpha x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp \left(-\alpha^2+1\right) y\amp +\amp \left(\alpha+1\right) z\amp =\amp \alpha-2\cr
+                          \amp \amp \amp +\amp \left(\dfrac{-\alpha(\alpha-2)(\alpha+1)}{1-\alpha}\right) z\amp =\amp \dfrac{-\alpha(\alpha-2)}{1-\alpha}\cr
+                           \end{array}   \end{cases}
+                         </me>
+                         <p>On fait alors <area><m>L_3 \leftarrow -(1-\alpha) L_3</m></area> pour éliminer les "-" et les dénominateurs:</p>
+                         <me> \begin{cases}\begin{array}{rcrcrcrcr}  
+                          -\alpha x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp \left(-\alpha^2+1\right) y\amp +\amp \left(\alpha+1\right) z\amp =\amp \alpha-2\cr
+                          \amp \amp \amp \amp \alpha(2-\alpha)(\alpha+1) z\amp =\amp \alpha(\alpha-2)\cr
+                           \end{array}   \end{cases}
+                         </me>
+                         <p>Il y a quatre cas à séparer: <area correct="yes"><m>\boxed{\alpha=0}</m></area>, <area correct="no"><m>\boxed{\alpha=-1}</m></area>, <area correct="no"><m>\boxed{\alpha=2}</m></area> et <area correct="no"><m>\boxed{\alpha \neq 0,-1,2}</m></area>.</p>
+
+                         <ul>
+                          <li><p><term>Cas <m>\boxed{\alpha=0}</m></term>: le système donne</p>
+                            <me> (\mathcal S_0)\begin{cases}\begin{array}{rcrcrcrcr}  
+                          \amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp y\amp +\amp  z\amp =\amp -2\cr
+                          \amp \amp \amp \amp 0 \amp =\amp 0\cr
+                           \end{array}   \end{cases} \iff\  y=-2-z, x\in\R,z\in \R
+                         </me>
+                         <p>Donc il y a une <area correct="no">infinité</area> de solutions <area correct="no"><m>E_0=\{(x,-2-z,z),x,z\in \R\}</m></area>.</p></li>
+
+
+                          <li><p><term>Cas <m>\boxed{\alpha=-1}</m></term>: le système donne</p>
+                            <me> (\mathcal S_{-1})\begin{cases}\begin{array}{rcrcrcrcr}  
+                          x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp \amp \amp\amp  0\amp =\amp -3\cr
+                          \amp \amp \amp \amp 0 \amp =\amp 3\cr
+                           \end{array}\end{cases}
+                         </me>
+                         <p>Les lignes <area correct ="no"><m>L_2: 0=-3</m> et <m>L_3:0=3</m></area> sont contradictoires, donc <m>(S_{-1})</m> n'a <area correct="no">aucune</area> solution. <area correct ="no"><m>E_{-1}=\emptyset</m></area>.</p></li>
+
+                         <li><p><term>Cas <m>\boxed{\alpha=2}</m></term>: le système donne</p>
+                            <me> (\mathcal S_2)\begin{cases}\begin{array}{rcrcrcrcr}  
+                          -2x\amp +\amp y\amp +\amp z\amp =\amp -2\cr 
+                          \amp- \amp 3y \amp + \amp  3z \amp =\amp 0\cr
+                          \amp \amp \amp \amp 0 \amp =\amp 0\cr
+                           \end{array}\end{cases} \iff \begin{cases} x\amp= 1+z \\ y\amp =z\end{cases}
+                         </me>
+                         <p>Il y a une <area correct="no">infinité</area> de solutions : <area correct ="no"><m>E_{2}=\{(1+z,z,z),z\in\R\}</m></area>.</p></li>
+
+
+                             <li><p><term>Cas <m>\boxed{\alpha \neq 0,-1,2}</m></term>: On peut faire <area correct="no"><m>L_3\leftarrow \dfrac{1}{\alpha(\alpha-2)(\alpha+1)} L_3</m></area>, ce qui donne</p>
+                            <md><mrow> (\mathcal S_\alpha)\amp\begin{cases} 
+                          -\alpha x + y + z \amp= -2\\ 
+                            (1-\alpha)(1+\alpha)y  +   (1+\alpha)z  \amp= \alpha -2\\
+                              z  \amp= -\dfrac{1}{1+\alpha}\\
+                           \end{cases} </mrow>
+                           <mrow>
+                           \iff \amp\begin{cases}                              
+                          -\alpha x + y - \dfrac{1}{1+\alpha} \amp= -2\\ 
+                            (1-\alpha)(1+\alpha)y    \amp= \alpha -1\\
+                              z  \amp= -\dfrac{1}{1+\alpha}                           
+                           \end{cases}</mrow>
+                           </md>
+                         <p><area>En divisant <m>L_2</m> par <m>(1-\alpha)(1+\alpha)</m></area> on trouve :</p>
+                         <me>
+                          \begin{cases}  
+                          -\alpha x  - \dfrac{2}{1+\alpha}\amp = -2\\
+                          y \amp   =  -\dfrac1{1+\alpha}\\
+                           z \amp = -\dfrac{1}{1+\alpha}\\
+                           \end{cases} \iff  \begin{cases}  
+                           x  \amp = \dfrac2{1+\alpha}\\
+                          y \amp   = -\dfrac1{1+\alpha}\\
+                           z \amp = -\dfrac{1}{1+\alpha}
+                           \end{cases}
+                         </me>
+                         <p>Donc il y a une <area>unique</area> solution: <area correct="no"><m>E_\alpha=\left\{\left(\dfrac2{1+\alpha},-\dfrac1{1+\alpha}, -\dfrac1{1+\alpha}\right)\right\}</m></area>.</p>
+                         </li>
+                       </ul>
+                    </areas>
+
+                    <feedback>
+                        <p></p>
+                    </feedback>
+                </exercise>
+              </exercises>
+
+  <assemblage>
+    <p>
+      <ul>
+        <li><p><term>Si l'unique solution d'un système à paramètre dépend du paramètre, ça ne donne pas pour autant une infinité de solutions.</term></p>
+        <p>Par exemple, ci-dessus, on a regardé le système</p>
+        <me>(\mathcal S_a) \begin{cases}
+                \begin{array}{rcrcrcr}
+                  x\amp +\amp y\amp -\amp z\amp=\amp 1\cr
+                  2x\amp +\amp 3y\amp +\amp az\amp=\amp 3\cr
+                  x\amp +\amp ay\amp +\amp 3z\amp=\amp 2\cr
+              \end{array}
+              \end{cases}
+            </me>
+            <p>et on a trouvé que, si <m>a\neq 2</m> et <m>a\neq -3</m>, alors le système a une unique solution <m>\left(1,\dfrac1{a+3},\dfrac1{a+3}\right)</m> et pour chaque <m>a\in\R\setminus\{2,-3\}</m>, ce triplet prend une valeur différente.</p>
+
+            <p>Mais ça ne veut pas dire que le système <m>(\mathcal S_a)</m> a une infinité de solutions !</p>
+
+            <p>En fait, ici, on ne résoud pas un <em>unique</em> système <m>(\mathcal S_a)</m> dont les solutions dépendent d'un paramètre <m>a</m>. On résoud une <em>infinité</em> de systèmes d'un coup, un pour chaque valeur de <m>a</m>.</p>
+
+            <p>Si <m>a=1</m>, le système devient</p>
+            <me>(\mathcal S_1)\begin{cases}
+                \begin{array}{rcrcrcr}
+                  x\amp +\amp y\amp -\amp z\amp=\amp 1\cr
+                  2x\amp +\amp 3y\amp +\amp z\amp=\amp 3\cr
+                  x\amp +\amp y\amp +\amp 3z\amp=\amp 2\cr
+              \end{array}
+              \end{cases}
+            </me>
+            <p>et ce système a une unique solution <m>\left(1,\dfrac1{4},\dfrac1{4}\right)</m>(je vous laisse vérifier !)</p>
+
+            <p>Pour <m>a=-6</m> c'est un autre système:</p>
+            <me>(\mathcal S_{-6})\begin{cases} \begin{array}{rcrcrcr}
+                  x\amp +\amp y\amp -\amp z\amp=\amp 1\cr
+                  2x\amp +\amp 3y\amp -\amp 6z\amp=\amp 3\cr
+                  x\amp -\amp 6y\amp +\amp 3z\amp=\amp 2\cr
+              \end{array}
+              \end{cases}
+            </me>
+            <p>qui a lui aussi une unique solution <m>\left(1,-\dfrac1{3},-\dfrac1{3}\right)</m>.</p>
+
+            <p>Mais <m>\left(1,\dfrac1{4},\dfrac1{4}\right)</m> n'est pas une solution de <m>(\mathcal S_{-6})</m> et <m>\left(1,-\dfrac1{3},-\dfrac1{3}\right)</m> n'est pas une solution de <m>(\mathcal S_{1})</m>. Chaque système <m>(\mathcal S_a)</m> a sa propre solution, et si <m>a</m> n'est ni <m>2</m> ni <m>-3</m>, cette solution est unique.</p></li>
+
+
+
+
+      </ul>
+    </p>
+  </assemblage>
+
+</section> -->
+
+      <section>
+        <title>Visualisation - Interprétation géométrique des systèmes à  2 équations, 2 inconnues</title>
+
+
+        <p><term>Lignes :</term> Chaque ligne de <m>(S)</m> donne l'équation d'une <em>droite du plan</em>.</p> 
+    <me>
+        (S)
+        \begin{cases}
+        \begin{array}{rcrcr}
+        {\color{red}ax}\amp {\color{red}+}\amp{\color{red}by}\amp {\color{red}=}\amp {\color{red}m}\cr
+        {\color{blue}cx}\amp {\color{blue}+}\amp {\color{blue}dy}\amp {\color{blue}=}\amp {\color{blue}p}\cr
+        \end{array}
+        \end{cases}
+        </me>
+        <p>Notons:</p>
+          <me>D_1=\{(x,y)\in \mathbb R^2, ax+by =m\}, \quad D_2=\{(x,y)\in \mathbb R^2, cx+dy = p\}.</me>
+
+      <p>Alors une solution de <m>(S)</m> est donc un point d'intersection de <m>D_1</m> et <m>D_2</m>. Il y a donc trois cas possibles:</p>
+
+      
+
+      <sidebyside widths="30% 33% 30%">
+       <figure>
+        <image source="img/fig1a.png"/>
+        <caption><m>D_1</m> et <m>D_2</m> sont sécantes</caption>
+       </figure>
+       <figure>
+        <image source="img/fig1b.png"/>
+      <caption><m>D_1</m> et <m>D_2</m>  sont parallèles</caption>
+      </figure>
+       <figure>
+        <image source="img/fig1c.png"/>
+        <caption><m>D_1</m> et <m>D_2</m> sont confondues</caption>
+      </figure>
+</sidebyside>
+
+<p>Essayez vous-même:</p>
+<p></p>
+
+<figure xml:id="interact_desmos_droites">
+
+<interactive  desmos="sdcc59qqqb"/>
+
+</figure>
+
+<p>✑ Quelles valeurs des coefficients donnent une infinité de solution ? zéro solution ? Y a-t-il un lien ?</p>
+<p>✑ Parmi les trois cas possibles, lequel semble le plus "générique" ?</p>
+
+
+<p></p>
+
+<p><term>Colonnes:</term> <m>(S)</m> est une  <em>somme de vecteurs</em>:</p>
+
+
+<me>
+(S)
+  \begin{cases}
+  \begin{array}{rcrcr}
+    {\color{orange}a}x\amp +\amp {\color{violet}b} y\amp =\amp {\color{red}m}\cr
+    {\color{orange}c}x\amp +\amp {\color{violet}d} y\amp =\amp {\color{red}p}\cr
+  \end{array}
+  \end{cases}
+</me>
+
+
+<p>On note </p>
+<md>
+  <mrow>{\color{orange}{\vec u}} \text{ le vecteur } {\color{orange}{(a,c)}},</mrow>
+   <mrow>{\color{violet}{\vec v}} \text{ le vecteur } {\color{violet}{(b,d)}},</mrow>
+     <mrow>{\color{red}{\vec w}} \text{ le vecteur } {\color{red}{(m,p)}}.</mrow>
+</md>
+
+     <p> Alors <m>(S)</m> se réécrit <m>x {\color{orange}{\vec u}}+y {\color{violet}{\vec v}}={\color{red}{\vec w}}</m>. A  nouveau, trois cas se présentent :</p>
+      <sidebyside widths="30% 33% 30%">
+       <figure>
+        <image source="img/fig2.png"/>
+         <caption><m>\vec u</m> et <m>\vec v</m> forment un repère</caption>
+        </figure>
+       <figure>
+        <image source="img/fig2b.png"/>
+         <caption><m>\vec u</m>, <m>\vec v</m> colinéaires mais pas <m>\vec w</m></caption>
+      </figure>
+       <figure>
+        <image source="img/fig2c.png"/>
+        <caption><m>\vec u</m>, <m>\vec v</m>, <m>\vec w</m>  sont  colinéaires</caption>
+       </figure>
+</sidebyside>
+
+
+
+
+
+
+<p>Essayez vous-même:</p>
+
+<p></p>
+
+
+<figure xml:id="interact_desmos_vect">
+<interactive  desmos="ejyzoqfamr" />
+
+</figure>
+
+<p>Comme tout à l'heure:</p>
+<p>✑ Quelles valeurs des coefficients donnent une infinité de solution ? zéro solution ? Y a-t-il un lien ?</p>
+<p>✑ Parmi les trois cas possibles, lequel semble le plus "générique" ?</p>
+
+
+</section>
+
+
+  </article>
+</pretext>

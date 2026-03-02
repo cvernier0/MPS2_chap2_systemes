@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Entraînez-vous !</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<script>
+var runestoneMathReady = new Promise((resolve) => window.rsMathReady = resolve);
+window.MathJax = {
+  "tex": {
+    "inlineMath": [
+      [
+        "\\(",
+        "\\)"
+      ]
+    ],
+    "tags": "none",
+    "tagSide": "right",
+    "tagIndent": ".8em",
+    "packages": {
+      "[+]": [
+        "base",
+        "extpfeil",
+        "ams",
+        "amscd",
+        "color",
+        "newcommand",
+        "knowl"
+      ]
+    }
+  },
+  "options": {
+    "ignoreHtmlClass": "tex2jax_ignore|ignore-math",
+    "processHtmlClass": "process-math"
+  },
+  "chtml": {
+    "scale": 0.98,
+    "mtextInheritFont": true
+  },
+  "loader": {
+    "load": [
+      "input/asciimath",
+      "[tex]/extpfeil",
+      "[tex]/amscd",
+      "[tex]/color",
+      "[tex]/newcommand",
+      "[pretext]/mathjaxknowl3.js"
+    ],
+    "paths": {
+      "pretext": "_static/pretext/js"
+    }
+  },
+  "startup": {
+    pageReady() {
+      return MathJax.startup.defaultPageReady().then(function () {
+      console.log("in ready function");
+      rsMathReady();
+      }
+    )}
+  }
+};
+</script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="article">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/pretext.js"></script><script src="_static/pretext/js/pretext_add_on.js?x=1"></script><!--** eBookCongig is necessary to configure interactive       **-->
+<!--** Runestone components to run locally in reader's browser **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.isInstructor = false;
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.readings = null;
+eBookConfig.activities = null;
+eBookConfig.downloadsEnabled = false;
+eBookConfig.allow_pairs = false;
+eBookConfig.enableScratchAC = false;
+eBookConfig.build_info = "";
+eBookConfig.python3 = null;
+eBookConfig.runestone_version = '7.11.16';
+eBookConfig.jobehost = '';
+eBookConfig.proxyuri_runs = '';
+eBookConfig.proxyuri_files = '';
+eBookConfig.enable_chatcodes =  false;
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.0f480e95eedd3cd4.bundle.js"></script><script src="_static/prefix-723.3e6434f80549315a.bundle.js"></script><script src="_static/prefix-runestone.1d6e4aba17c2c7f2.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-723.3bccd435914aa0ff.css">
+<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.75d8d8257df1449f.css">
+<script src="_static/pretext/js/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><script src="_static/pretext/js/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext article ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead"><div class="ptx-banner"><div class="title-container">
+<h1 class="heading"><a href="al1-recap-syst-lin.html"><span class="title">Systèmes linéaires</span></a></h1>
+<p class="byline"></p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="searchbox">
+<div class="searchwidget"><button id="searchbutton" class="searchbutton button" type="button" title="Search book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<div id="searchresultsplaceholder" class="searchresultsplaceholder" style="display: none">
+<div class="search-results-controls">
+<input aria-label="Search term" id="ptxsearch" class="ptxsearch" type="text" name="terms" placeholder="Search term"><button title="Close search" id="closesearchresults" class="closesearchresults"><span class="material-symbols-outlined">close</span></button>
+</div>
+<h2 class="search-results-heading">Search Results: </h2>
+<div id="searchempty" class="searchempty"><span>No results.</span></div>
+<ol id="searchresults" class="searchresults"></ol>
+</div>
+</div>
+<span class="nav-other-controls"><button id="light-dark-button" class="light-dark-button button" title="Dark Mode"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span class="name">Dark Mode</span></button></span><span class="treebuttons"><a class="previous-button button" href="al1-recap-syst-lin-4.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="al1-recap-syst-lin.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="al1-recap-syst-lin-6.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\K}{\mathbb{K}}
+\newcommand{\Z}{\mathbb{Z}}
+\renewcommand{\L}{\mathcal L}
+\newcommand{\B}{\mathscr B}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\lbb}{\,]\,}
+\newcommand{\rbb}{\,[\,}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rg}{rg}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Id}{Id}
+\DeclareMathOperator{\Image}{Im}
+\DeclareMathOperator{\Card}{Card}
+\DeclareMathOperator{\Vect}{Vect}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" class="ptx-sidebar"><nav id="ptx-toc" class="ptx-toc depth1 focused" data-preexpanded-levels="0" data-max-levels="1"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="al1-recap-syst-lin-4.html" class="internal"><span class="codenumber">1</span> <span class="title">Testez vos réflexes</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="al1-recap-syst-lin-4.html#al1-recap-syst-lin-4-2" class="internal"><span class="codenumber">1</span> <span class="title">Vrai ou faux ?</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="al1-recap-syst-lin-5.html" class="internal"><span class="codenumber">2</span> <span class="title">Entraînez-vous !</span></a></div>
+<ul class="structural toc-item-list active">
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="al1-recap-syst-lin-5.html#al1-recap-syst-lin-5-7" class="internal"><span class="codenumber">2</span> <span class="title">Système 1</span></a></div></li>
+<li class="toc-item toc-exercises"><div class="toc-title-box"><a href="al1-recap-syst-lin-5.html#al1-recap-syst-lin-5-8" class="internal"><span class="codenumber">2</span> <span class="title">Système 2</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="al1-recap-syst-lin-6.html" class="internal"><span class="codenumber">3</span> <span class="title">Entraînez-vous ! (Niveau 2)</span></a></div>
+<ul class="structural toc-item-list"><li class="toc-item toc-exercises"><div class="toc-title-box"><a href="al1-recap-syst-lin-6.html#al1-recap-syst-lin-6-2" class="internal"><span class="codenumber">3</span> <span class="title">Système à paramètre</span></a></div></li></ul>
+</li>
+<li class="toc-item toc-section"><div class="toc-title-box"><a href="al1-recap-syst-lin-7.html" class="internal"><span class="codenumber">4</span> <span class="title">Visualisation - Interprétation géométrique des systèmes à  2 équations, 2 inconnues</span></a></div></li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="al1-recap-syst-lin-5"><h2 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Entraînez-vous !</span>
+</h2>
+<div class="para" id="al1-recap-syst-lin-5-2"><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div>
+<div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;"><img src="external/panda_training.gif" class="contained"></div>
+<div class="para" id="al1-recap-syst-lin-5-4">
+<dfn class="terminology">Consigne pour les exercices "Donner la solution":</dfn><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<ul class="disc" id="al1-recap-syst-lin-5-5">
+<li id="al1-recap-syst-lin-5-5-1">
+<div class="para" id="al1-recap-syst-lin-5-5-1-1">Si vous trouvez qu’il y a une seule solution, par exemple  <span class="process-math">\(\begin{pmatrix}0\\3\\3\end{pmatrix}\text{,}\)</span> tapez <span class="process-math">\(\boxed{0\ 3\ 3}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#al1-recap-syst-lin-5-5-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="al1-recap-syst-lin-5-5-2">
+<div class="para" id="al1-recap-syst-lin-5-5-2-1">Si vous trouvez que l’ensemble des solutions est infini, du type<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-5-2-2">
+\begin{equation*}
+\mathcal S = \left\{\begin{pmatrix}2+4x_4\\5-x_4\\5-x_4\\ x_4\end{pmatrix}, x_4\in \R\right\}
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-5-2-3">et qu’on vous demande la solution telle que <span class="process-math">\(x_1=2\text{,}\)</span> tapez <span class="process-math">\(\boxed{2\ 5\ 5\ 0}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-5-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item"><a href="#al1-recap-syst-lin-5-5-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="para" id="al1-recap-syst-lin-5-6"><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div></div>
+<section class="exercises" id="al1-recap-syst-lin-5-7"><h3 class="heading hide-type">
+<span class="type">Exercice</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Système 1</span>
+</h3>
+<section class="introduction" id="al1-recap-syst-lin-5-7-2"><div class="para" id="al1-recap-syst-lin-5-7-2-1">On considère le système:<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-2-2">
+\begin{equation*}
+(\mathcal S_1) \begin{cases}
+\begin{array}{rcrcrcrcr}
+\amp  \amp 2y \amp + \amp 3z \amp = \amp 8\cr
+2x \amp + \amp 3y \amp + \amp z \amp = \amp 5\cr
+x \amp - \amp y \amp - \amp 2z \amp = \amp -5\cr
+\end{array}
+\end{cases}
+\end{equation*}
+</div></section><article class="exercise exercise-like" id="al1-recap-syst-lin-5-7-3"><h4 class="heading"><span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement"><div class="para" id="al1-recap-syst-lin-5-7-3-1-1">Sélectionner la ou les affirmation(s) correctes.<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-7-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<ul data-component="multiplechoice" class="exercise-interactives" data-multipleanswers="true">
+<li data-component="answer" id="_opt_a"><div class="para" id="al1-recap-syst-lin-5-7-3-2-1-1-1">
+<span class="process-math">\((\mathcal S_1)\)</span> est homogène</div></li>
+<li data-component="feedback" id="_opt_a"><div class="para" id="al1-recap-syst-lin-5-7-3-2-1-2-1">Le second membre n’est pas <span class="process-math">\(\begin{pmatrix}0\\0\\0\end{pmatrix}\text{,}\)</span> donc <span class="process-math">\((\mathcal S_1)\)</span>n’est pas homogène.</div></li>
+<li data-component="answer" id="_opt_b"><div class="para" id="al1-recap-syst-lin-5-7-3-2-2-1-1">
+<span class="process-math">\((\mathcal S_1)\)</span> n’a aucune solution</div></li>
+<li data-component="feedback" id="_opt_b">
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-1">Pour savoir combien on a de solutions, on échelonne le système avec le pivot de Gauss.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-2">On écrit la matrice augmentée du système:</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-2-2-3">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 0 \amp 2 \amp 3 \amp  8\cr 
+2 \amp 3 \amp 1 \amp 5\cr
+1 \amp -1  \amp -  2 \amp -5\cr\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-4">Pour mettre un coefficient non nul sur la première ligne, on commence  par  <span class="process-math">\(L_1 \leftrightarrow L_3\text{.}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-2-2-5">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+2 \amp 3 \amp 1 \amp 5\cr
+0 \amp 2 \amp 3 \amp  8\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-6">De là, on élimine le <span class="process-math">\(2\)</span> sur la deuxième ligne en faisant <span class="process-math">\(L_2\leftarrow L_2-2 L_1\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-2-2-7">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+0 \amp 5 \amp 5 \amp 15\cr
+0 \amp 2 \amp 3 \amp  8\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-8">On va mettre un pivot sur <span class="process-math">\(L_2\)</span> en la divisant par <span class="process-math">\(5\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-2-2-9">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+0 \amp 1 \amp 1 \amp 3\cr
+0 \amp 2 \amp 3 \amp  8\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-10">Puis on se débarasse du <span class="process-math">\(2\)</span> sur la troisième ligne en faisant <span class="process-math">\(L_3 \leftarrow L_3 - 2 L-2\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-2-2-11">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+0 \amp 1 \amp 1 \amp 3\cr
+0 \amp 0 \amp 1 \amp  2\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-12">Le système est échelonné : il y a trois pivots, un pour chacune des trois inconnues, et pas de ligne contradictoire. Donc, il y a des solutions, et il n’y a pas d’inconnues libres.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-13">
+<span class="process-math">\(\leadsto\)</span> Il y a donc une unique solution.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-14"></div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-15">
+<em class="emphasis">Remarque:</em> On n’a pas besoin de résoudre entièrement le système pour savoir combien il a de solutions: il suffit de l’échelonner.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-2-2-16">Si on voulait connaître la solution, on continuerait le bien-échelonnage jusqu’à obtenir la matrice augmentée échelonnée réduite.</div>
+</li>
+<li data-component="answer" id="_opt_c" data-correct=""><div class="para" id="al1-recap-syst-lin-5-7-3-2-3-1-1">
+<span class="process-math">\((\mathcal S_1)\)</span> a une unique solution</div></li>
+<li data-component="feedback" id="_opt_c"><div class="para" id="al1-recap-syst-lin-5-7-3-2-3-2-1">C’est ça !</div></li>
+<li data-component="answer" id="_opt_d"><div class="para" id="al1-recap-syst-lin-5-7-3-2-4-1-1">
+<span class="process-math">\((\mathcal S_1)\)</span> a  une infinité de solutions</div></li>
+<li data-component="feedback" id="_opt_d">
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-1">Pour savoir combien on a de solutions, on échelonne le système avec le pivot de Gauss.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-2">On écrit la matrice augmentée du système:</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-4-2-3">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 0 \amp 2 \amp 3 \amp  8\cr 
+2 \amp 3 \amp 1 \amp 5\cr
+1 \amp -1  \amp -  2 \amp -5\cr\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-4">Pour mettre un coefficient non nul sur la première ligne, on commence  par  <span class="process-math">\(L_1 \leftrightarrow L_3\text{.}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-4-2-5">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+2 \amp 3 \amp 1 \amp 5\cr
+0 \amp 2 \amp 3 \amp  8\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-6">De là, on élimine le <span class="process-math">\(2\)</span> sur la deuxième ligne en faisant <span class="process-math">\(L_2\leftarrow L_2-2 L_1\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-4-2-7">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+0 \amp 5 \amp 5 \amp 15\cr
+0 \amp 2 \amp 3 \amp  8\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-8">On va mettre un pivot sur <span class="process-math">\(L_2\)</span> en la divisant par <span class="process-math">\(5\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-4-2-9">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+0 \amp 1 \amp 1 \amp 3\cr
+0 \amp 2 \amp 3 \amp  8\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-10">Puis on se débarasse du <span class="process-math">\(2\)</span> sur la troisième ligne en faisant <span class="process-math">\(L_3 \leftarrow L_3 - 2 L-2\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-7-3-2-4-2-11">
+\begin{equation*}
+\left(\begin{array}{ccc|c} 
+1 \amp -1  \amp -  2 \amp -5\cr
+0 \amp 1 \amp 1 \amp 3\cr
+0 \amp 0 \amp 1 \amp  2\cr 
+\end{array}\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-12">Le système est échelonné : il y a trois pivots, un pour chacune des trois inconnues, et pas de ligne contradictoire. Donc, il y a des solutions, et il n’y a pas d’inconnues libres.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-13">
+<span class="process-math">\(\leadsto\)</span> Il y a donc une unique solution.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-14"></div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-15">
+<em class="emphasis">Remarque:</em> On n’a pas besoin de résoudre entièrement le système pour savoir combien il a de solutions: il suffit de l’échelonner.</div> <div class="para" id="al1-recap-syst-lin-5-7-3-2-4-2-16">Si on voulait connaître la solution, on continuerait le bien-échelonnage jusqu’à obtenir la matrice augmentée échelonnée réduite.</div>
+</li>
+</ul>
+</div></div>
+<div class="autopermalink" data-description="Exercise 2.1"><a href="#al1-recap-syst-lin-5-7-3" title="Copy heading and permalink for Exercise 2.1" aria-label="Copy heading and permalink for Exercise 2.1">🔗</a></div></article><article class="exercise exercise-like" id="al1-recap-syst-lin-5-7-4"><h4 class="heading"><span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="ptx-runestone-container"><div class="runestone fillintheblank_section"><div data-component="fillintheblank" data-question_label="">
+<div class="para" id="al1-recap-syst-lin-5-7-4-1-1">Si <span class="process-math">\((\mathcal S_1)\)</span> a une unique solution, donner la solution.<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-7-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="al1-recap-syst-lin-5-7-4-1-2">Si <span class="process-math">\((\mathcal S_1)\)</span> a une infinité de solutions, donner la solution <span class="process-math">\((x,y,z)\)</span> telle que <span class="process-math">\(x=0\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-7-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="al1-recap-syst-lin-5-7-4-1-3">Si <span class="process-math">\((\mathcal S_1)\)</span> n’a aucune solution, taper <span class="process-math">\(\boxed{\text{impossible}}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-7-4-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="al1-recap-syst-lin-5-7-4-1-4">Réponse: <input type="text" placeholder="Text"><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-7-4-1-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<script type="application/json">[[{"regex": "^\\s*0 1 2\\s*$", "regexFlags": "", "feedback": "<div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-1-1-1\">C’est ça !<\/div>"}, {"regex": "^\\s*dfjgq\\s*$", "regexFlags": "", "feedback": "<div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-1\">On détermine l’ensemble des solutions avec le pivot de Gauss.<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-2\">A la question précédente, on a obtenu la matrice augmentée échelonnée<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-3\">\n\\begin{equation*}\n\\left(\\begin{array}{ccc|c} \n1 \\amp -1  \\amp -  2 \\amp -5\\cr\n0 \\amp 1 \\amp 1 \\amp 3\\cr\n0 \\amp 0 \\amp 1 \\amp  2\\cr \n\\end{array}\\right)\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-4\">Il ne reste plus qu’à mettre la matrice sous forme échelonnée <em class=\"emphasis\">réduite<\/em> en se débarassant des coefficients  au dessus de chaque pivot.<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-5\">Pour cela, on commence par le dernier pivot, et on fait <span class=\"process-math\">\\(L_1 \\leftarrow L_1 + 2 L_3, L_2 \\leftarrow L_2 - L_3\\text{:}\\)<\/span><\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-6\">\n\\begin{equation*}\n\\left(\\begin{array}{ccc|c} \n1 \\amp -1  \\amp 0 \\amp -1\\cr\n0 \\amp 1 \\amp 0 \\amp 1\\cr\n0 \\amp 0 \\amp 1 \\amp  2\\cr \n\\end{array}\\right)\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-7\">On termine en supprimant le <span class=\"process-math\">\\(-1\\)<\/span> au-dessus du deuxième pivot : <span class=\"process-math\">\\(L_1 \\leftarrow L_1 + L_2\\)<\/span> donne:<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-8\">\n\\begin{equation*}\n\\left(\\begin{array}{ccc|c} \n1 \\amp 0  \\amp 0 \\amp 0\\cr\n0 \\amp 1 \\amp 0 \\amp 1\\cr\n0 \\amp 0 \\amp 1 \\amp  2\\cr \n\\end{array}\\right)\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-9\">On retraduit en système:<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-10\">\n\\begin{equation*}\n(\\mathcal S_1) \\iff \\begin{cases} x=0\\\\y=1\\\\z=2\\end{cases}\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-7-4-2-1-2-1-11\"><span class=\"process-math\">\\(\\leadsto\\)<\/span> La seule solution de <span class=\"process-math\">\\((\\mathcal S_1)\\)<\/span> est <span class=\"process-math\">\\((0,1,2)\\text{.}\\)<\/span><\/div>"}]]</script>
+</div></div></div>
+<div class="autopermalink" data-description="Exercise 2.2"><a href="#al1-recap-syst-lin-5-7-4" title="Copy heading and permalink for Exercise 2.2" aria-label="Copy heading and permalink for Exercise 2.2">🔗</a></div></article><div class="autopermalink" data-description="Exercice 2: Système 1"><a href="#al1-recap-syst-lin-5-7" title="Copy heading and permalink for Exercice 2: Système 1" aria-label="Copy heading and permalink for Exercice 2: Système 1">🔗</a></div></section><section class="exercises" id="al1-recap-syst-lin-5-8"><h3 class="heading hide-type">
+<span class="type">Exercice</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber"></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Système 2</span>
+</h3>
+<section class="introduction" id="al1-recap-syst-lin-5-8-2"><div class="para" id="al1-recap-syst-lin-5-8-2-1">On considère le système:<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-8-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-2-2">
+\begin{equation*}
+(\mathcal S_2)\quad \begin{cases}
+\begin{array}{rcrcrcrcr}
+u\amp -\amp x \amp -\amp y\amp +\amp 2z\amp =\amp 1\cr
+2u\amp -\amp 2x\amp -\amp y\amp +\amp 3z\amp =\amp 3\cr
+-u\amp +\amp x\amp -\amp y\amp\amp \amp =\amp -3\cr
+\end{array}
+\end{cases}
+\end{equation*}
+</div></section><article class="exercise exercise-like" id="al1-recap-syst-lin-5-8-3"><h4 class="heading"><span class="codenumber">1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="ptx-runestone-container"><div class="runestone multiplechoice_section">
+<div class="exercise-statement"><div class="para" id="al1-recap-syst-lin-5-8-3-1-1">Sélectionner la ou les affirmation(s) correctes.<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-8-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div>
+<ul data-component="multiplechoice" class="exercise-interactives" data-multipleanswers="true">
+<li data-component="answer" id="_opt_a"><div class="para" id="al1-recap-syst-lin-5-8-3-2-1-1-1">
+<span class="process-math">\((\mathcal S_2)\)</span> est de rang 3</div></li>
+<li data-component="feedback" id="_opt_a">
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-1">Pour déterminer le rang et le nombre de solutions de <span class="process-math">\((\mathcal S_2)\text{,}\)</span> on l’échelonne à coups de pivot de Gauss.</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-2">On écrit la matrice augmentée du système:</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-1-2-3">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+2\amp -2\amp -1 \amp  3\amp  3\cr
+-1\amp  1 \amp -1 \amp 0\amp -3\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-4">On commence par se débarrasser des coefficients sous le pivot de la première colonne en faisant <span class="process-math">\(L_2 \leftarrow L_2-2L_1\)</span> et <span class="process-math">\(L_3\leftarrow L_3+L_1\text{,}\)</span> ce qui donne</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-1-2-5">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+0\amp 0\amp 1 \amp  -1\amp  1\cr
+0\amp  0 \amp -2 \amp 2\amp -2\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-6">Plus qu’à éliminer le <span class="process-math">\(-2\)</span> sous le deuxième pivot sur la dernière ligne: <span class="process-math">\(L_3 \leftarrow L_3+2L_2\)</span> nous donne</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-1-2-7">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+0\amp 0\amp 1 \amp  -1\amp  1\cr
+0\amp  0 \amp 0 \amp 0\amp 0\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-8">Le système est échelonné : il n’a pas de ligne contradictoire, et il a une ligne nulle.</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-9">Il y deux pivots, donc le rang du système 2, et les pivots correspondent à deux inconnues principales <span class="process-math">\(u\)</span> et <span class="process-math">\(y\text{.}\)</span> Il reste deux inconnues libres <span class="process-math">\(x\)</span> et <span class="process-math">\(z\text{.}\)</span>
+</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-1-2-10">
+<span class="process-math">\(\leadsto\)</span> il y a donc une infinité de solutions (et le rang n’est pas 3).</div>
+</li>
+<li data-component="answer" id="_opt_b"><div class="para" id="al1-recap-syst-lin-5-8-3-2-2-1-1">
+<span class="process-math">\((\mathcal S_2)\)</span> n’a aucune solution</div></li>
+<li data-component="feedback" id="_opt_b">
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-1">Pour déterminer le rang et le nombre de solutions de <span class="process-math">\((\mathcal S_2)\text{,}\)</span> on l’échelonne à coups de pivot de Gauss.</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-2">On écrit la matrice augmentée du système:</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-2-2-3">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+2\amp -2\amp -1 \amp  3\amp  3\cr
+-1\amp  1 \amp -1 \amp 0\amp -3\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-4">On commence par se débarrasser des coefficients sous le pivot de la première colonne en faisant <span class="process-math">\(L_2 \leftarrow L_2-2L_1\)</span> et <span class="process-math">\(L_3\leftarrow L_3+L_1\text{,}\)</span> ce qui donne</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-2-2-5">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+0\amp 0\amp 1 \amp  -1\amp  1\cr
+0\amp  0 \amp -2 \amp 2\amp -2\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-6">Plus qu’à éliminer le <span class="process-math">\(-2\)</span> sous le deuxième pivot sur la dernière ligne: <span class="process-math">\(L_3 \leftarrow L_3+2L_2\)</span> nous donne</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-2-2-7">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+0\amp 0\amp 1 \amp  -1\amp  1\cr
+0\amp  0 \amp 0 \amp 0\amp 0\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-8">Le système est échelonné : il n’a pas de ligne contradictoire, et il a une ligne nulle.</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-9">Il y deux pivots, donc le rang du système 2, et les pivots correspondent à deux inconnues principales <span class="process-math">\(u\)</span> et <span class="process-math">\(y\text{.}\)</span> Il reste deux inconnues libres <span class="process-math">\(x\)</span> et <span class="process-math">\(z\text{.}\)</span>
+</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-2-2-10">
+<span class="process-math">\(\leadsto\)</span> il y a donc une infinité de solutions (et le rang n’est pas 3).</div>
+</li>
+<li data-component="answer" id="_opt_c"><div class="para" id="al1-recap-syst-lin-5-8-3-2-3-1-1">
+<span class="process-math">\((\mathcal S_2)\)</span> a une unique solution</div></li>
+<li data-component="feedback" id="_opt_c">
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-1">Pour déterminer le rang et le nombre de solutions de <span class="process-math">\((\mathcal S_2)\text{,}\)</span> on l’échelonne à coups de pivot de Gauss.</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-2">On écrit la matrice augmentée du système:</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-3-2-3">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+2\amp -2\amp -1 \amp  3\amp  3\cr
+-1\amp  1 \amp -1 \amp 0\amp -3\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-4">On commence par se débarrasser des coefficients sous le pivot de la première colonne en faisant <span class="process-math">\(L_2 \leftarrow L_2-2L_1\)</span> et <span class="process-math">\(L_3\leftarrow L_3+L_1\text{,}\)</span> ce qui donne</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-3-2-5">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+0\amp 0\amp 1 \amp  -1\amp  1\cr
+0\amp  0 \amp -2 \amp 2\amp -2\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-6">Plus qu’à éliminer le <span class="process-math">\(-2\)</span> sous le deuxième pivot sur la dernière ligne: <span class="process-math">\(L_3 \leftarrow L_3+2L_2\)</span> nous donne</div>
+<div class="displaymath process-math" id="al1-recap-syst-lin-5-8-3-2-3-2-7">
+\begin{equation*}
+\left(
+\begin{array}{cccc|c}
+1\amp -1 \amp -1\amp  2\amp  1\cr
+0\amp 0\amp 1 \amp  -1\amp  1\cr
+0\amp  0 \amp 0 \amp 0\amp 0\cr
+\end{array}
+\right)
+\end{equation*}
+</div>
+<div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-8">Le système est échelonné : il n’a pas de ligne contradictoire, et il a une ligne nulle.</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-9">Il y deux pivots, donc le rang du système 2, et les pivots correspondent à deux inconnues principales <span class="process-math">\(u\)</span> et <span class="process-math">\(y\text{.}\)</span> Il reste deux inconnues libres <span class="process-math">\(x\)</span> et <span class="process-math">\(z\text{.}\)</span>
+</div> <div class="para" id="al1-recap-syst-lin-5-8-3-2-3-2-10">
+<span class="process-math">\(\leadsto\)</span> il y a donc une infinité de solutions (et le rang n’est pas 3).</div>
+</li>
+<li data-component="answer" id="_opt_d" data-correct=""><div class="para" id="al1-recap-syst-lin-5-8-3-2-4-1-1">
+<span class="process-math">\((\mathcal S_2)\)</span> a  une infinité de solutions</div></li>
+<li data-component="feedback" id="_opt_d"><div class="para" id="al1-recap-syst-lin-5-8-3-2-4-2-1">C’est ça !</div></li>
+</ul>
+</div></div>
+<div class="autopermalink" data-description="Exercise 2.1"><a href="#al1-recap-syst-lin-5-8-3" title="Copy heading and permalink for Exercise 2.1" aria-label="Copy heading and permalink for Exercise 2.1">🔗</a></div></article><article class="exercise exercise-like" id="al1-recap-syst-lin-5-8-4"><h4 class="heading"><span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4>
+<div class="ptx-runestone-container"><div class="runestone fillintheblank_section"><div data-component="fillintheblank" data-question_label="">
+<div class="para" id="al1-recap-syst-lin-5-8-4-1-1">Si <span class="process-math">\((\mathcal S_2)\)</span> a une unique solution, donner la solution.<div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-8-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="al1-recap-syst-lin-5-8-4-1-2">Si <span class="process-math">\((\mathcal S_2)\)</span> a une infinité de solutions, donner la solution <span class="process-math">\((u,x,y,z)\)</span> telle que <span class="process-math">\(x=1,y=2\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-8-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="al1-recap-syst-lin-5-8-4-1-3">Si <span class="process-math">\((\mathcal S_2)\)</span> n’a aucune solution, taper <span class="process-math">\(\boxed{\text{impossible}}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-8-4-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="para" id="al1-recap-syst-lin-5-8-4-1-4">Réponse: <input type="text" placeholder="Text"><div class="autopermalink" data-description="Paragraph"><a href="#al1-recap-syst-lin-5-8-4-1-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<script type="application/json">[[{"regex": "^\\s*2 1 2 1\\s*$", "regexFlags": "", "feedback": "<div class=\"para\" id=\"al1-recap-syst-lin-5-8-4-2-1-1-1-1\">C’est ça !<\/div>"}, {"regex": "^\\s*dfjgq\\s*$", "regexFlags": "", "feedback": "<div class=\"para\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-1\">On trouve l’ensemble des solutions en résolvant le système à coups de pivot de Gauss. On a déjà fait l’échelonnage de la matrice augmentée à la question précédente, on a obtenu :<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-2\">\n\\begin{equation*}\n\\left(\n\\begin{array}{cccc|c}\n1\\amp -1 \\amp -1\\amp  2\\amp  1\\cr\n0\\amp 0\\amp 1 \\amp  -1\\amp  1\\cr\n0\\amp  0 \\amp 0 \\amp 0\\amp 0\\cr\n\\end{array}\n\\right)\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-3\">On termine le bien-échelonnage en faisant <span class=\"process-math\">\\(L_1 \\leftarrow L_1 + L_2\\text{:}\\)<\/span><\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-4\">\n\\begin{equation*}\n\\left(\n\\begin{array}{cccc|c}\n1\\amp -1 \\amp 0\\amp  1\\amp  2\\cr\n0\\amp 0\\amp 1 \\amp  -1\\amp  1\\cr\n0\\amp  0 \\amp 0 \\amp 0\\amp 0\\cr\n\\end{array}\n\\right)\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-5\">Le système  a deux inconnues principales <span class=\"process-math\">\\(u\\)<\/span> et <span class=\"process-math\">\\(y\\)<\/span> et deux inconnues libres <span class=\"process-math\">\\(x\\)<\/span> et <span class=\"process-math\">\\(z\\text{.}\\)<\/span> On retraduit en système:<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-6\">\n\\begin{equation*}\n(\\mathcal S_2)  \\iff \\begin{cases}\nu - x + z\\amp = 2\\\\\ny - z\\amp  = 1\\\\\n0 \\amp = 0\n\\end{cases}\n\\iff\n\\begin{cases}\nu \\amp = 2+x-z\\\\\ny \\amp  = 1+z\\\\\n0 \\amp = 0\n\\end{cases}\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-7\">L’ensemble des solutions est donc<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-8\">\n\\begin{equation*}\n\\left\\{\\begin{pmatrix} 2+x-z \\\\ x \\\\ 1+z\\\\ z\\end{pmatrix},x,z\\in\\R\\right\\}\n\\end{equation*}\n<\/div><div class=\"para\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-9\">La solution telle que <span class=\"process-math\">\\(x=1\\)<\/span> et <span class=\"process-math\">\\(y=1+z=2\\)<\/span> est donc donnée par le choix d’inconnues libres <span class=\"process-math\">\\(x=1,z=1\\text{,}\\)<\/span> donc<\/div><div class=\"displaymath process-math\" id=\"al1-recap-syst-lin-5-8-4-2-1-2-1-10\">\n\\begin{equation*}\n\\boxed{(2,1,2,1)}\n\\end{equation*}\n<\/div>"}]]</script>
+</div></div></div>
+<div class="autopermalink" data-description="Exercise 2.2"><a href="#al1-recap-syst-lin-5-8-4" title="Copy heading and permalink for Exercise 2.2" aria-label="Copy heading and permalink for Exercise 2.2">🔗</a></div></article><div class="autopermalink" data-description="Exercice 2: Système 2"><a href="#al1-recap-syst-lin-5-8" title="Copy heading and permalink for Exercice 2: Système 2" aria-label="Copy heading and permalink for Exercice 2: Système 2">🔗</a></div></section><div class="autopermalink" data-description="Section 2: Entraînez-vous !"><a href="#al1-recap-syst-lin-5" title="Copy heading and permalink for Section 2: Entraînez-vous !" aria-label="Copy heading and permalink for Section 2: Entraînez-vous !">🔗</a></div></section></div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="al1-recap-syst-lin-4.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="al1-recap-syst-lin-6.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+</div>
+</body>
+</html>
